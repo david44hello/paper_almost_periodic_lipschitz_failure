@@ -1,0 +1,22 @@
+module
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+
+public import AlmostPeriodicLipschitzFailure.Defs.Basic
+public import AlmostPeriodicLipschitzFailure.Defs.Witness
+public import AlmostPeriodicLipschitzFailure.Proofs.Dyadic
+public import AlmostPeriodicLipschitzFailure.Proofs.HexMedia
+public import AlmostPeriodicLipschitzFailure.Proofs.IBPAndPoincare
+public import AlmostPeriodicLipschitzFailure.Proofs.MaxPrinciple
+public import AlmostPeriodicLipschitzFailure.Proofs.Modes
+public import AlmostPeriodicLipschitzFailure.Proofs.HomPert
+public import AlmostPeriodicLipschitzFailure.Proofs.AnnularAvg
+public import AlmostPeriodicLipschitzFailure.Proofs.Correctors
+public import AlmostPeriodicLipschitzFailure.Proofs.GluedProfile
+public import AlmostPeriodicLipschitzFailure.Proofs.DirectSumLift
+public import AlmostPeriodicLipschitzFailure.Proofs.MainTheorem1
+public import AlmostPeriodicLipschitzFailure.Proofs.SingleScale
+public import AlmostPeriodicLipschitzFailure.Proofs.Theorem12
+public import AlmostPeriodicLipschitzFailure.Proofs.Corollary13
+public import AlmostPeriodicLipschitzFailure.Paper.Statements
+
+@[expose] public section

@@ -14,18 +14,28 @@ Armstrong and Shen (Comm. Pure Appl. Math. 2016) proved uniform Lipschitz estima
 
 - `paper/almost_periodic_lipschitz_failure_v1.pdf`: the paper (v1, 27 pages).
 - `paper/almost_periodic_lipschitz_failure_v1.tex`: its LaTeX source.
+- `lean/`: Lean 4.37.1 formalization of Theorem 1.1, Theorem 1.2, and Corollary 1.3 (given `ClassicalEllipticPDE`).
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 verification
+
+Lean 4 and `nanoda 0.4.32` checked all 3 main results of version 1 of the paper (Theorem 1.1, Theorem 1.2, and Corollary 1.3), and Comparator matched all 3 proved main declarations to their stated Lean declarations in `RegistryChallenge.lean`. All 3 main results are conditional on one explicit typed hypothesis bundle `ClassicalEllipticPDE` collecting seven classical textbook elliptic PDE existence and regularity results (assumed as hypotheses rather than proved in this formalization, with no custom axioms and no steps of this paper's own proof assumed). Supporting lemmas and their simplifications are documented in [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md) and [lean/CLAIM_MAP.tsv](lean/CLAIM_MAP.tsv).
+
+- Lean 4 source: https://github.com/david44hello/paper_almost_periodic_lipschitz_failure/tree/main/lean (checked with `lake comparator` and `nanoda`).
+- Local verification (from `lean/`): `./scripts/check.sh`.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean formalization and documentation (`lean/`, `README.md`): Copyright (C) Dave Goel 2026–now. All rights reserved. See [LICENSE](LICENSE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 11:05:50 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982157** (`2026-12-29 11:10:08 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_almost_periodic_lipschitz_failure/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_almost_periodic_lipschitz_failure/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 11:05:50 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982157** (`2026-12-29 11:10:08 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_almost_periodic_lipschitz_failure/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_almost_periodic_lipschitz_failure/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (32 files in `lean/`) | RFC 3161 (DigiCert): `2026-12-29 17:15:21 UTC` (verified) | Bitcoin (OpenTimestamps): submitted (confirmation pending)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

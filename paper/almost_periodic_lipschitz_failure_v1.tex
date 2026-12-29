@@ -1,0 +1,1004 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Armstrong and Shen's (2016) Question Answered: No, Uniform Lipschitz Estimates Can Fail in Almost-Periodic Homogenization},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Failure of uniform Lipschitz regularity in almost-periodic homogenization]{Armstrong and Shen's (2016) Question Answered: No, Uniform Lipschitz Estimates Can Fail in Almost-Periodic Homogenization}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35B27; Secondary 35B65, 35J15, 35B15}
+\keywords{almost-periodic homogenization, uniform Lipschitz estimates, large-scale regularity, Dini condition, limit-periodic coefficients, quasiperiodic coefficients}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\fint}{\mathop{\,\rlap{\text{--}}\!\int}}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25748613}{December 29, 2026, 11:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/NBZJX.RRRVR}{mathpreprints.org/NBZJX.RRRVR}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Armstrong and Shen (\emph{Comm.\ Pure Appl.\ Math.}\ 2016) proved uniform Lipschitz estimates for elliptic equations $-\operatorname{div}(A(x/\varepsilon)\nabla u_\varepsilon) = 0$ with H\"older continuous almost-periodic coefficients whose almost-periodicity modulus $\rho_A(R)$ decays like $(\log R)^{-N}$ with $N > 5/2$, and asked whether such estimates hold for general uniformly almost-periodic coefficients. We show that they do not, in every dimension $d \ge 2$. For every $\delta \in (0, 1/4)$ and every non-increasing function $\omega : [1, \infty) \to (0, \infty)$ with $\omega(R) \to 0$ and $\int_1^\infty \omega(R)\,dR/R = \infty$, we construct a smooth symmetric limit-periodic field $A$ with $(1-\delta)I \le A \le (1+\delta)I$ and $\rho_A \le \omega$ for which the uniform Lipschitz estimate fails, both in the interior and in its $L^2$-averaged large-scale form. The Dini condition $\int_1^\infty \omega(R)\,dR/R < \infty$ is therefore necessary for a uniform Lipschitz estimate over the class $\{A : \rho_A \le \omega\}$, and no logarithmic rate with $N \le 1$ suffices. In dimension two we also construct a smooth limit-periodic field for which the solutions on the unit disk with the fixed boundary datum $x_1$ have interior gradients that tend to infinity along a sequence $\varepsilon \to 0$. The same happens for a quasiperiodic field that is smooth in physical space and has a continuous lift to the four-dimensional torus. Hence the H\"older regularity of the lift in the recent arbitrary-frequency theorem of Niu, Wang, Xu, and Zhuge (2026) cannot be relaxed to continuity, even at large scales and for coefficients that are smooth in physical space.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/NBZJX.RRRVR}{mathpreprints.org/NBZJX.RRRVR} and \href{https://github.com/david44hello/paper_almost_periodic_lipschitz_failure/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 11:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25748613}{doi:10.5281/zenodo.25748613} (latest \href{https://doi.org/10.5281/zenodo.25748612}{25748612}) \textperiodcentered{} \href{https://github.com/david44hello/paper_almost_periodic_lipschitz_failure/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_almost_periodic_lipschitz_failure/tree/main/lean}}
+\setcounter{footnote}{2}
+
+
+\section{Introduction}
+
+Consider the family of second-order linear elliptic operators in divergence form with rapidly oscillating coefficients
+\begin{equation}\label{eq:L-eps}
+\mathcal{L}_\varepsilon = -\divg\bigl(A(x/\varepsilon)\nabla\bigr), \qquad \varepsilon > 0,
+\end{equation}
+where $A : \R^d \to \Sym(d)$ is a real symmetric measurable matrix field satisfying the uniform ellipticity condition
+\begin{equation}\label{eq:ellip}
+\mu |\xi|^2 \le \xi \cdot A(y)\xi \le \mu^{-1} |\xi|^2 \qquad \forall y, \xi \in \R^d,
+\end{equation}
+for a constant $\mu \in (0, 1]$. When $A$ is periodic and uniformly H\"older continuous, Avellaneda and Lin~\cite{AvellanedaLin1987} proved uniform interior and boundary Lipschitz estimates independent of $\varepsilon > 0$ (extended to Neumann boundary conditions by Kenig, Lin, and Shen~\cite{KenigLinShen2013}).
+
+Qualitative homogenization of~\eqref{eq:L-eps} for almost-periodic coefficients dates back to Kozlov~\cite{Kozlov1978} (see also~\cite{JikovKozlovOleinik1994}). A continuous bounded matrix field $A$ on $\R^d$ is uniformly (Bohr) almost-periodic if and only if its \emph{Bohr almost-periodicity modulus}
+\begin{equation}\label{eq:rho-def}
+\rho_A(R) := \sup_{y \in \R^d} \inf_{|z| \le R} \|A(\cdot + y) - A(\cdot + z)\|_{L^\infty(\R^d)}
+\end{equation}
+satisfies $\lim_{R \to \infty} \rho_A(R) = 0$. Here and below, matrices are measured in the Euclidean operator norm. Building on quantitative convergence rates of Shen~\cite{Shen2015}, Armstrong and Shen~\cite{ArmstrongShen2016} developed a constructive Campanato iteration scheme and proved uniform interior and boundary Lipschitz estimates for~\eqref{eq:L-eps} under uniform H\"older continuity of $A$ and the logarithmic decay condition
+\begin{equation}\label{eq:AS-cond}
+\rho_A(R) \le C_0 (\log R)^{-N} \qquad \forall R \ge 2,
+\end{equation}
+with $N > 5/2$ for interior and Dirichlet estimates~\cite[Theorems~1.1 and~4.6]{ArmstrongShen2016} and $N > 3$ for Neumann estimates~\cite[Theorem~1.2]{ArmstrongShen2016}. Subsequently, Shen and Zhuge~\cite{ShenZhuge2018} established large-scale $L^2$-based Lipschitz estimates for Weyl almost-periodic ($APW^2$) systems when a higher-order almost-periodicity modulus $\rho_k$, defined there, satisfies $\rho_k(L,L) \le C (\log L)^{-\alpha}$ with $\alpha > 3$~\cite[Theorem~11.1 and the proof of Theorem~1.3]{ShenZhuge2018}; see also~\cite{ArmstrongGloriaKuusi2016} for bounded almost-periodic correctors under algebraic decay of a higher-order modulus. Recently, Niu, Wang, Xu, and Zhuge~\cite{NiuWangXuZhuge2026} proved uniform interior Lipschitz estimates for quasiperiodic coefficients $A(\lambda x)$, where $A$ is H\"older continuous on a torus $\T^D$ and the frequency matrix $\lambda \in \R^{D\times d}$ is arbitrary.
+
+In~\cite[Section~1]{ArmstrongShen2016}, Armstrong and Shen explicitly highlighted the question of whether quantitative decay assumptions on $\rho_A(R)$ are actually required:
+\begin{quote}
+\emph{``We do not know if the decay assumptions on $\rho(R)$ in Theorems~1.1 and~1.2 can be weakened substantially or whether uniform Lipschitz estimates hold for general uniformly almost periodic coefficients. \dots\ This suggests that, in analogy, the decay conditions on $\rho(R)$ are natural and perhaps even necessary.''}
+\end{quote}
+Note that in dimension $d = 1$, solutions of $-(a(y) u')' = 0$ satisfy $u'(y) = c/a(y)$, so uniform Lipschitz estimates hold trivially for every bounded measurable uniformly elliptic coefficient $a$ regardless of almost-periodicity. 
+
+We show that the answer for general uniformly almost-periodic coefficients is negative in every dimension $d \ge 2$. More precisely, let $\omega$ be a non-increasing upper bound for the modulus $\rho_A$. Then the Dini condition $\int_1^\infty \omega(R)\,dR/R < \infty$ is necessary for uniform large-scale Lipschitz regularity over the class $\{A : \rho_A \le \omega\}$. Whether logarithmic decay with $1 < N \le 5/2$ suffices remains open; see Remark~\ref{rem:gap}.
+
+Throughout the paper, $\Sym(d)$ is the space of real symmetric $d \times d$ matrices, $B_R(x)$ is the open ball of radius $R$ centered at $x$, $\fint_E f := |E|^{-1}\int_E f$ is the average of $f$ over a measurable set $E$ of finite positive measure, and $\|f\|_{L^2_{\mathrm{av}}(E)} := (\fint_E |f|^2)^{1/2}$. A continuous matrix field on $\R^d$ is \emph{limit-periodic} if it is a uniform limit of continuous periodic fields; such a field is uniformly almost-periodic.
+
+\begin{theorem}[Failure of uniform Lipschitz regularity and necessity of the Dini condition]\label{thm:main}
+Let $d \ge 2$, let $\delta \in (0, 1/4)$, and let $\omega : [1, \infty) \to (0, \infty)$ be any non-increasing function satisfying
+\begin{equation}\label{eq:non-dini}
+\lim_{R \to \infty} \omega(R) = 0 \qquad \text{and} \qquad \int_1^\infty \frac{\omega(R)}{R}\,dR = +\infty.
+\end{equation}
+Then there exists a real symmetric matrix field $A \in C^\infty(\R^d; \Sym(d))$ with the following properties:
+\begin{enumerate}
+\item \emph{(Arbitrarily small ellipticity contrast)} For all $y \in \R^d$,
+\[
+(1 - \delta) I \le A(y) \le (1 + \delta) I.
+\]
+\item \emph{($C^\infty$ limit-periodicity)} There exists a sequence of periodic symmetric matrix fields $A_J \in C^\infty(\R^d; \Sym(d))$ such that $\|A - A_J\|_{C^m(\R^d)} \to 0$ as $J \to \infty$ for every integer $m \ge 0$. In particular, $A$ and all its derivatives $\nabla^m A$ are bounded and uniformly (Bohr) almost-periodic on $\R^d$.
+\item \emph{(Prescribed bound on the Bohr modulus)} For every $R \ge 1$, $\rho_A(R) \le \omega(R)$.
+\item \emph{(Failure of uniform large-scale and interior Lipschitz estimates)} There exist sequences $1 \le r_n < R_n \to \infty$ (with $r_n / R_n \to 0$) and solutions $u_n \in C^\infty(B_{R_n}(0))$ of $-\divg(A\nabla u_n) = 0$ in $B_{R_n}(0) \subset \R^d$ such that
+\begin{equation}\label{eq:blowup-ratio}
+\frac{\left(\fint_{B_{r_n}(0)} |\nabla u_n|^2\,dy\right)^{1/2}}{\left(\fint_{B_{R_n}(0)} |\nabla u_n|^2\,dy\right)^{1/2}} \longrightarrow +\infty \qquad \text{as } n \to \infty.
+\end{equation}
+In particular, setting $\varepsilon_n := R_n^{-1} \to 0^+$ and $v_n(x) := R_n^{-1}\bigl(u_n(R_n x) - \fint_{B_{R_n}(0)} u_n\bigr)$ yields solutions of $-\divg\bigl(A(x/\varepsilon_n)\nabla v_n\bigr) = 0$ on $B_1(0)$ such that
+\begin{equation}\label{eq:interior-blowup}
+\frac{\|\nabla v_n\|_{L^\infty(B_{1/2}(0))}}{\|v_n\|_{L^2(B_1(0))}} \longrightarrow +\infty \qquad \text{as } n \to \infty.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main} shows that no uniform large-scale or interior Lipschitz bound (as in~\cite[Theorem~4.6]{ArmstrongShen2016} and~\cite[Theorem~11.1 and the proof of Theorem~1.3]{ShenZhuge2018}) can hold over the class
+\[
+\bigl\{A \in C^\infty(\R^d; \Sym(d)) : (1-\delta)I \le A \le (1+\delta)I,\; \rho_A(R) \le \omega(R) \text{ for all } R \ge 1\bigr\}
+\]
+unless $\int_1^\infty \omega(R)\,dR/R < \infty$. For example, no such bound holds for $\omega(R) = (\log(e + R))^{-1}$ or for $\omega(R) = (\log(e + R)\log\log(e^e + R))^{-1}$. The hypothesis $\omega(R) \to 0$ is no restriction here: if a non-increasing $\omega$ does not tend to $0$, Theorem~\ref{thm:main} applies to the smaller function $\min\{\omega(R), 1/\log(e + R)\}$.
+
+The second result concerns the Dirichlet problem on the unit disk with the fixed linear boundary datum $x_1$. It shows that the Dirichlet estimate~\cite[Theorem~1.1]{ArmstrongShen2016} does not extend to general almost-periodic coefficients once the decay assumption~\eqref{eq:AS-cond} is removed. Its proof is direct and uses homogenization at a single scale and a barrier for the maximum principle. The same method gives a quasiperiodic counterexample.
+
+\begin{theorem}[Fixed linear Dirichlet datum blow-up for smooth limit-periodic media]\label{thm:dirichlet}
+Let $d \ge 2$ and $\delta \in (0, 1/4)$. There exists a real symmetric matrix field $A \in C^\infty(\R^d; \Sym(d))$ satisfying properties~(1) and~(2) of Theorem~\ref{thm:main} (in particular $(1-\delta)I \le A \le (1+\delta)I$ and $A$ is $C^\infty$ limit-periodic, hence Bohr almost-periodic together with all its derivatives) such that:
+\begin{enumerate}
+\item Property~(4) of Theorem~\ref{thm:main} holds; in particular, $A$ satisfies~\eqref{eq:blowup-ratio} and~\eqref{eq:interior-blowup}.
+\item In dimension $d = 2$, there exists a sequence $\varepsilon_n \to 0^+$ such that the unique smooth solutions $v_n \in C^\infty(\overline{B_1(0)})$ of the Dirichlet problem
+\begin{equation}\label{eq:fixed-dir}
+-\divg\bigl(A(x/\varepsilon_n)\nabla v_n\bigr) = 0 \quad \text{in } B_1(0), \qquad v_n(x) = x_1 \quad \text{on } \partial B_1(0)
+\end{equation}
+satisfy $\|v_n\|_{L^\infty(B_1(0))} \le 1$, $\|\nabla v_n\|_{L^2(B_1(0))} \le 2\sqrt{\pi}$, and
+\begin{equation}\label{eq:dir-blowup}
+\|\nabla v_n\|_{L^\infty(B_{1/2}(0))} \longrightarrow +\infty \qquad \text{as } n \to \infty.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Continuous Liouville quasiperiodic counterexample]\label{cor:quasiperiodic}
+Let $d \ge 2$ and $\delta \in (0, 1/4)$. Let $\Lambda_{\mathrm{hex}} := \Z(1,0) + \Z(\frac{1}{2}, \frac{\sqrt{3}}{2}) \subset \R^2$ and $\T^2_{\mathrm{hex}} := \R^2 / \Lambda_{\mathrm{hex}}$. There exist an irrational Liouville number $\alpha \in (0,1) \setminus \Q$ and a continuous symmetric matrix field $\widetilde{A} \in C^0(\T^2_{\mathrm{hex}} \times \T^2_{\mathrm{hex}}; \Sym(2))$ satisfying $(1-\delta)I \le \widetilde{A} \le (1+\delta)I$ such that the quasiperiodic matrix field
+\[
+A(y_1, y_2, y') := \widetilde{A}\bigl((y_1, y_2),\, \alpha(y_1, y_2)\bigr) \oplus I_{d-2} \qquad (y = (y_1, y_2, y') \in \R^2 \times \R^{d-2})
+\]
+has property~(4) of Theorem~\ref{thm:main}, that is,~\eqref{eq:blowup-ratio} and~\eqref{eq:interior-blowup} (for weak solutions $u_n \in H^1(B_{R_n}(0))$). Moreover, in dimension $d = 2$, there exists a sequence $\varepsilon_n \to 0^+$ such that the unique weak solutions $v_n \in H^1(B_1(0))$ of~\eqref{eq:fixed-dir} satisfy $\|v_n\|_{L^\infty(B_1(0))} \le 1$, $\|\nabla v_n\|_{L^2(B_1(0))} \le 2\sqrt{\pi}$, and~\eqref{eq:dir-blowup} (in the essential supremum norm).
+\end{corollary}
+
+The field $A$ in Corollary~\ref{cor:quasiperiodic} is in fact $C^\infty$ on $\R^d$, as its proof shows, so these weak solutions are smooth. Only the lift $\widetilde{A}$ to the torus fails to be smooth.
+
+\begin{remark}[Scope and comparison with the known positive results]\label{rem:gap}
+Theorem~\ref{thm:main} shows that the Dini condition $\int_1^\infty \omega(R)\,dR/R < \infty$ is necessary for a uniform large-scale or interior Lipschitz estimate over the class $\{A : \rho_A(R) \le \omega(R) \text{ for all } R \ge 1\}$, even when the constant is allowed to depend on the individual field $A$. It does not assert that the estimate fails for every individual almost-periodic coefficient with divergent Dini integral.
+
+On the positive side, Armstrong and Shen~\cite{ArmstrongShen2016} prove interior Lipschitz estimates, and Dirichlet Lipschitz estimates on $C^{1,\alpha}$ domains with $C^{1,\beta}$ data ($\beta \in (0, \alpha)$), under~\eqref{eq:AS-cond} with $N > 5/2$, and Neumann Lipschitz estimates with $N > 3$. Their conversion of $\rho_A(R)$ into a homogenization rate for general solutions loses logarithmic powers~\cite[Theorem~3.2, Lemmas~4.1 and~4.3; for the Neumann threshold, Lemma~8.2]{ArmstrongShen2016}. Shen and Zhuge~\cite[Theorem~11.1 and the proof of Theorem~1.3]{ShenZhuge2018} prove large-scale estimates for $APW^2$ coefficients when a higher-order modulus decays with exponent $\alpha > 3$. Theorem~\ref{thm:main} rules out all logarithmic rates with $N \le 1$. Whether the Dini condition is also sufficient, and in particular whether the estimates hold for $1 < N \le 5/2$, is not settled here.
+\end{remark}
+
+\begin{remark}[Quasiperiodic fields and smooth limit-periodic fields]\label{rem:smooth-qp}
+Niu, Wang, Xu, and Zhuge~\cite[Theorem~1.1]{NiuWangXuZhuge2026} recently proved uniform interior Lipschitz estimates for strongly elliptic quasiperiodic operators $-\divg(A(\lambda x)\nabla u) = 0$ with H\"older continuous torus data $A \in C^{0,\beta}(\T^D)$, $\beta \in (0, 1]$, and \emph{arbitrary} real frequency matrices $\lambda \in \R^{D\times d}$, including Liouville frequencies. Corollary~\ref{cor:quasiperiodic} is of this form with $D = 4$. Indeed, let $V$ be the matrix with columns $(1, 0)$ and $(\frac{1}{2}, \frac{\sqrt{3}}{2})$. Then the field on the standard torus $\T^4 = \R^4/\Z^4$ is $\widehat{A}_{\mathrm{std}}(Y_1, Y_2) := \widetilde{A}(V Y_1, V Y_2) \oplus I_{d-2}$, and the frequency matrix is
+\[
+\lambda = \begin{pmatrix} V^{-1} & 0 \\ \alpha V^{-1} & 0 \end{pmatrix} \in \R^{4\times d}.
+\]
+Thus Corollary~\ref{cor:quasiperiodic} shows that H\"older continuity of the torus data cannot be relaxed to continuity, even when the coefficient field $y \mapsto \widetilde{A}(y, \alpha y)$ is $C^\infty$ on $\R^2$. In accordance with~\cite{NiuWangXuZhuge2026}, the lift $\widetilde{A}$ belongs to no H\"older class; Remark~\ref{rem:not-holder} gives a direct proof.
+
+If the torus data are not Dini continuous, the estimate can fail already at a fixed microscopic scale and for periodic coefficients ($D = d$, $\lambda = I$). Take $d = 2$ and $\eta_0 > 0$ small, and near the origin let $A(x) = I + \eta(|x|)\bigl(2\hat{x} \otimes \hat{x} - I\bigr)$ with $\hat{x} := x/|x|$ and $\eta(r) := \eta_0/\log(1/r)$. The solution of the form $f(r)\cos\theta$ that lies in $H^1$ near the origin is unique up to a factor and satisfies $f(r)/r \to \infty$ as $r \to 0$. The content of Corollary~\ref{cor:quasiperiodic} is that the estimate fails at large scales, for a field that is smooth on $\R^d$ and has no such local singularity. Torus data that are Dini continuous but not H\"older continuous are not covered by either result.
+
+On the other hand, Theorems~\ref{thm:main} and~\ref{thm:dirichlet} show that the estimate of~\cite{NiuWangXuZhuge2026} does not extend to limit-periodic fields with infinitely many periodic scales, even when these fields are smooth in physical space.
+\end{remark}
+
+\subsection*{Overview of the proof}
+The construction starts from an example of Meyers~\cite{Meyers1963}. Write $\hat{r} = (\cos\theta, \sin\theta)$ and $M(\theta) := 2\hat{r}\otimes\hat{r} - I$. For small $\eta > 0$ the field $I + \eta M(\theta)$ on $\R^2$ conducts better in the radial than in the tangential direction. It has the solution $r^\alpha\cos\theta$ with $\alpha = \bigl(\frac{1-\eta}{1+\eta}\bigr)^{1/2} = 1 - \eta + O(\eta^2)$. Across an annulus $\{R^- \le |y| \le R^+\}$ the gradient of this solution grows inward by the factor $(R^+/R^-)^{1-\alpha} \approx \exp(\eta\log(R^+/R^-))$.
+
+We place such annuli periodically, on a sparse sequence of scales. Let $\Lambda_{\mathrm{hex}}$ be the hexagonal lattice. In the proofs of Theorems~\ref{thm:main} and~\ref{thm:dirichlet} the field in dimension two is
+\[
+A(y) = I + \sum_{j=1}^\infty \eta_j B_j(y/L_j),
+\]
+where $L_1 < L_2 < \cdots$ are integers with $L_{j-1} \mid L_j$, the amplitudes $\eta_j > 0$ are small, and $B_j$ is a smooth $\Lambda_{\mathrm{hex}}$-periodic field that equals $M(\theta)$ on an annulus around each lattice point. Let $A_{j-1}$ denote the sum of $I$ and the first $j-1$ terms. On the $j$-th annulus $\{R_j^- \le |y| \le R_j^+\}$ around the origin, the field is $A_{j-1} + \eta_j M(\theta)$. The part $A_{j-1}$ oscillates at much smaller scales and homogenizes there to a multiple of $I$. The factors of all annuli multiply to $\exp\bigl(c\sum_j \eta_j\log(R_j^+/R_j^-)\bigr)$, and this product diverges when $\omega$ is not Dini. The proof has six steps.
+\begin{enumerate}
+\item \emph{Choice of scales} (Lemma~\ref{lem:dyadic}). Let $R_k^*$ be the largest radius up to which $\omega \ge 2^{-k}$. Discarding every level $k$ with $\log(R_k^*/R_{k-1}^*) < 2^{k/2}$ removes only a convergent part of the Dini integral. For every $\omega$ that is not Dini, the remaining levels therefore still satisfy $\sum_k 2^{-k}\log(R_k^*/R_{k-1}^*) = \infty$, and they are separated by factors of at least $\exp(2^{k/2})$. We take $\eta_j$ proportional to $2^{-k_j}$, where $k_j$ is the $j$-th remaining level.
+\item \emph{The homogenized field is isotropic to first order} (Lemma~\ref{lem:hom-pert}). Let $\Hom(B)$ denote the homogenized matrix of a periodic field $B$. By the symmetry of the hexagonal lattice, $\Hom(A_{j-1}) = \bar{a}_{j-1} I$ is a multiple of $I$, and the homogenized field on the $j$-th annulus is
+\[
+\bar{A}^{(j)}(\theta) := \Hom(A_{j-1} + \eta_j M(\theta)) = \bar{a}_{j-1} I + c_1 \eta_j M(\theta) + O(\eta_j^2)
+\]
+with $c_1 \in [15/16, 17/16]$ and a remainder that is uniform in the period $L_{j-1}$.
+\item \emph{Exact homogeneous solutions} (Lemma~\ref{lem:mode}). The implicit function theorem, applied to functions that are odd in $x_1$ and even in $x_2$, gives exact solutions $r^{\alpha_j^+}\psi_j^+(\theta)$ and $r^{-\alpha_j^-}\psi_j^-(\theta)$ of $-\divg(\bar{A}^{(j)}(\theta)\nabla w) = 0$. They satisfy $\alpha_j^\pm = 1 - \frac{c_1}{\bar{a}_{j-1}}\eta_j + O(\eta_j^2)$ and $\|\psi_j^\pm - \cos\theta\|_{C^2(S^1)} = O(\eta_j^2)$. Working with the exact field $\bar{A}^{(j)}$, and not with its first-order expansion, avoids an error of order $\eta_j^2\log(R_j^+/R_j^-)$ that would accumulate across a wide annulus.
+\item \emph{Two-scale approximation} (Lemmas~\ref{lem:correctors}--\ref{lem:profile}). We join the solutions of step~(3) to linear functions between the annuli. The resulting profile has slope $1$ near the center and a small slope $\gamma_{J+1}$ at the outer boundary, beyond the last annulus $J$ that is used. Adding correctors gives an approximate solution for $A$. The correctors of $A_{j-1}$ and $A_j$ differ by $O(\eta_j)$ relative to the period $L_j$, so that passing from one to the other near $|y| = L_j$ costs only $O(\eta_j)$. Where the profile is linear and $A$ coincides with one of the periodic fields $A_j$, the approximation is an exact solution.
+\item \emph{Transfer to exact solutions, by contradiction} (Section~\ref{sec:proof-main}). Suppose that the large-scale Lipschitz estimate holds for $A$ with a constant $C_*$. We split the error of the approximation into parts, each caused by a source in one dyadic annulus $\{\rho \le |y| \le 2\rho\}$. Such a part solves the homogeneous equation in the whole ball $B_\rho(0)$, so the assumed estimate bounds it near the center with a loss of $C_*$ only. If the first annulus used is the one with index $j_0$, the sum of all parts is
+\[
+O\Bigl(C_*\sum_{j=j_0}^J (\eta_j + \varepsilon_j) + C_*\gamma_{J+1}\Bigr), \qquad \varepsilon_j := L_{j-1}/R_j^-,
+\]
+which is small when $j_0$ and then $J$ are large. Hence $C_* \ge \frac{1}{4}\exp\bigl(\frac{1}{2}\sum_{j=j_0}^J \eta_j\log(R_j^+/R_j^-)\bigr)$, and the right-hand side tends to infinity with $J$. This proves Theorem~\ref{thm:main}.
+\item \emph{Fixed boundary datum} (Section~\ref{sec:dirichlet-qp}). For Theorem~\ref{thm:dirichlet} and Corollary~\ref{cor:quasiperiodic} we argue directly, one scale at a time. On the unit disk, the maximum principle bounds the homogenized solution with boundary datum $x_1$ from below, with a polynomial subsolution near the boundary and a combination of the two solutions of step~(3) further inside. An $L^2$ error estimate of order $\varepsilon^{1/2}$ carries this bound over to the oscillating coefficients (Proposition~\ref{prop:single-scale}). Choosing the periods inductively, each large enough in terms of the previous ones, gives Theorem~\ref{thm:dirichlet}. Replacing the periods $L_j$ by the numbers $(q_j\alpha - p_j)^{-1}$, for rational approximations $p_j/q_j$ of a Liouville number $\alpha$, gives Corollary~\ref{cor:quasiperiodic}.
+\end{enumerate}
+
+In the proofs, $\|M\|_{\mathrm{op}}$ denotes the Euclidean operator norm of a matrix $M$, $\|F\|_{L^\infty(\Omega)} := \sup_{y \in \Omega}\|F(y)\|_{\mathrm{op}}$ for matrix-valued fields $F$, and $C > 0$ denotes universal constants independent of $j, J, L_j, \omega, \delta$ unless explicitly stated otherwise.
+
+\section{The Scales and the \texorpdfstring{$D_6$}{D6}-Invariant Limit-Periodic Field}\label{sec:construction}
+
+\begin{lemma}[Choice of scales for a modulus that is not Dini]\label{lem:dyadic}
+Let $\omega : [1, \infty) \to (0, \infty)$ be non-increasing with $\lim_{R\to\infty} \omega(R) = 0$ and $\int_1^\infty \frac{\omega(R)}{R}\,dR = +\infty$. Fix an integer $k_{\mathrm{init}} \ge 20$ such that $2^{-k_{\mathrm{init}}} < \omega(1)$, and for every integer $k \ge k_{\mathrm{init}}$ define
+\[
+R_k^* := \sup\{R \ge 1 : \omega(R) \ge 2^{-k}\} \in [1, \infty).
+\]
+Let
+\[
+S := \left\{k > k_{\mathrm{init}} : \log\!\left(\frac{R_k^*}{R_{k-1}^*}\right) \ge 2^{k/2}\right\}.
+\]
+Then:
+\begin{enumerate}
+\item The set $S$ is infinite and $\sum_{k \in S} 2^{-k} \log(R_k^*/R_{k-1}^*) = +\infty$.
+\item Writing $S = \{k_1 < k_2 < \cdots\}$, there exists a strictly increasing sequence of positive integers $1 = L_0 < L_1 < L_2 < \cdots$ such that $L_{j-1} \mid L_j$ for every $j \ge 1$, and for all $j \ge 1$:
+\begin{equation}\label{eq:L-bounds}
+\frac{1}{4} R_{k_j}^* \le L_j \le \frac{1}{2} R_{k_j}^* < R_{k_j}^* \qquad \text{and} \qquad \frac{L_j}{L_{j-1}} \ge \frac{1}{4}\exp(2^{k_j / 2}),
+\end{equation}
+with $\frac{L_j}{L_{j-1}} \ge \frac{1}{2}\frac{R_{k_j}^*}{R_{k_j-1}^*}$ for every $j \ge 2$.
+\item Define for $j \ge 1$ the inner cutoff parameter and nested radii
+\begin{align}\label{eq:radii}
+r_j &:= \frac{1}{2}\left(\frac{L_{j-1}}{L_j}\right)^{1/2}, & R_j^- &:= 2 r_j L_j = (L_{j-1} L_j)^{1/2}, \nonumber\\
+R_j^+ &:= \frac{L_j}{8}, & \varepsilon_j &:= \frac{L_{j-1}}{R_j^-} = \left(\frac{L_{j-1}}{L_j}\right)^{1/2}.
+\end{align}
+Then for every $j \ge 1$ we have $r_j \in (0, 2^{-100})$,
+\begin{equation}\label{eq:nesting}
+2 L_{j-1} < r_j L_j = \frac{1}{2} R_j^- < R_j^- < 2 R_j^- < \frac{1}{2} R_j^+ < R_j^+ < 2 R_j^+ = \frac{1}{4} L_j < L_j < 2 L_j < r_{j+1} L_{j+1},
+\end{equation}
+\begin{equation}\label{eq:eps-decay}
+\varepsilon_j \le 2\exp\bigl(-2^{k_j/2 - 1}\bigr), \qquad r_j L_j \ge \frac{1}{4}\exp\bigl(2^{k_j/2 - 1}\bigr),
+\end{equation}
+and
+\begin{equation}\label{eq:div-series}
+\sum_{j=1}^\infty 2^{-k_j} \log\!\left(\frac{R_j^+}{R_j^-}\right) = +\infty.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\omega(1) > 2^{-k_{\mathrm{init}}}$ and $\omega(R) \to 0$ as $R \to \infty$, each set $\{R \ge 1 : \omega(R) \ge 2^{-k}\}$ ($k \ge k_{\mathrm{init}}$) is nonempty and bounded, so $R_k^* \in [1, \infty)$ is finite and non-decreasing in $k$. Because $\omega(R) > 0$ for all $R \ge 1$, we have $R_k^* \to +\infty$ as $k \to \infty$. For every $k > k_{\mathrm{init}}$ and every $R > R_{k-1}^*$, the definition of supremum implies $\omega(R) < 2^{-(k-1)}$, whence
+\[
+\int_{R_{k-1}^*}^{R_k^*} \frac{\omega(R)}{R}\,dR \le 2^{-(k-1)} \log\!\left(\frac{R_k^*}{R_{k-1}^*}\right)
+\]
+(holding trivially as $0 \le 0$ if $R_{k-1}^* = R_k^*$). Summing over $k > k_{\mathrm{init}}$ yields
+\[
++\infty = \int_{R_{k_{\mathrm{init}}}^*}^\infty \frac{\omega(R)}{R}\,dR = \sum_{k = k_{\mathrm{init}}+1}^\infty \int_{R_{k-1}^*}^{R_k^*} \frac{\omega(R)}{R}\,dR \le 2 \sum_{k = k_{\mathrm{init}}+1}^\infty 2^{-k}\log\!\left(\frac{R_k^*}{R_{k-1}^*}\right).
+\]
+On the complement of $S$ we have $\sum_{k > k_{\mathrm{init}},\, k \notin S} 2^{-k}\log(R_k^*/R_{k-1}^*) \le \sum_{k=1}^\infty 2^{-k/2} < \infty$. Hence $S$ is infinite and $\sum_{k \in S} 2^{-k}\log(R_k^*/R_{k-1}^*) = +\infty$, proving~(1).
+
+For~(2), set $L_0 := 1$. For $j = 1$, since $k_1 \ge 21$ and $R_{k_1}^* \ge R_{k_1-1}^*\exp(2^{k_1/2}) \ge \exp(2^{21/2}) > 4$, the integer $L_1 := \lfloor \frac{1}{2} R_{k_1}^* \rfloor$ satisfies $\frac{1}{4} R_{k_1}^* \le L_1 \le \frac{1}{2} R_{k_1}^*$ (as $\lfloor x \rfloor \ge x/2$ for all $x \ge 2$) and hence $L_1/L_0 \ge \frac{1}{4}\exp(2^{k_1/2})$. Inductively, once $L_{j-1}$ is chosen with $L_{j-1} \le \frac{1}{2} R_{k_{j-1}}^*$, monotonicity of $R_k^*$ and $k_{j-1} \le k_j - 1$ give $L_{j-1} \le \frac{1}{2} R_{k_j - 1}^*$, so
+\[
+\frac{R_{k_j}^*}{2 L_{j-1}} \ge \frac{R_{k_j}^*}{R_{k_j - 1}^*} \ge \exp(2^{k_j/2}) \ge \exp(2^{10}) > 4.
+\]
+Setting $m_j := \lfloor R_{k_j}^* / (2 L_{j-1}) \rfloor \ge 2$ and $L_j := m_j L_{j-1}$ guarantees $L_{j-1} \mid L_j$, $\frac{1}{4} R_{k_j}^* \le L_j \le \frac{1}{2} R_{k_j}^*$, and $L_j / L_{j-1} = m_j \ge \frac{1}{2} \frac{R_{k_j}^*}{R_{k_j-1}^*} \ge \frac{1}{2}\exp(2^{k_j/2}) > \frac{1}{4}\exp(2^{k_j/2})$.
+
+For~(3), from $L_j/L_{j-1} \ge \frac{1}{4}\exp(2^{k_j/2}) \ge \frac{1}{4}\exp(2^{10.5})$ we obtain~\eqref{eq:eps-decay} immediately (using $L_{j-1} \ge 1$ for $r_j L_j = \frac{1}{2}(L_{j-1} L_j)^{1/2}$), as well as $r_j = \frac{1}{2}\varepsilon_j < 2^{-100}$. Every strict inequality in~\eqref{eq:nesting} follows from $L_j/L_{j-1} > 10^6$: for instance $r_j L_j / (2 L_{j-1}) = \frac{1}{4}(L_j/L_{j-1})^{1/2} > 1$ and $R_j^+ / (4 R_j^-) = \frac{1}{32}(L_j/L_{j-1})^{1/2} > 1$. Finally, for all $j \ge 2$,
+\[
+\log\!\left(\frac{R_j^+}{R_j^-}\right) = \frac{1}{2}\log\!\left(\frac{L_j}{L_{j-1}}\right) - \log 8 \ge \frac{1}{2}\log\!\left(\frac{R_{k_j}^*}{R_{k_j-1}^*}\right) - \log 16 \ge \frac{1}{3}\log\!\left(\frac{R_{k_j}^*}{R_{k_j-1}^*}\right),
+\]
+so~\eqref{eq:div-series} follows from~(1).
+\end{proof}
+
+We now construct our $C^\infty$ limit-periodic matrix field in dimension $d = 2$ on the hexagonal lattice $\Lambda_{\mathrm{hex}} := \Z v_1 + \Z v_2$, where $v_1 := (1, 0)$ and $v_2 := (\frac{1}{2}, \frac{\sqrt{3}}{2})$ (we reserve $e_1 = (1, 0)$ and $e_2 = (0, 1)$ for the standard Cartesian basis of $\R^2$). Note that $\min_{v \in \Lambda_{\mathrm{hex}} \setminus \{0\}} |v| = 1$, every point of $\R^2$ lies within distance $\frac{1}{\sqrt{3}} < 1$ of $\Lambda_{\mathrm{hex}}$, and $\Lambda_{\mathrm{hex}}$ is invariant under the dihedral group $D_6 \subset O(2)$ generated by the rotation $R_{\pi/3}$ by $\pi/3$ and the reflection $S = \mathrm{diag}(1, -1)$ across the $x_1$-axis. Note also that $D_6$ contains $-I$ and the reflection $-S = \mathrm{diag}(-1, 1)$ across the $x_2$-axis.
+
+Fix a smooth cutoff function $\zeta_0 \in C^\infty(\R)$ such that $0 \le \zeta_0 \le 1$, $\zeta_0(t) = 0$ for $t \le 1$, and $\zeta_0(t) = 1$ for $t \ge 2$. For each $j \ge 1$, define $\zeta_j \in C^\infty_c((0, 1/3))$ by
+\[
+\zeta_j(t) := \zeta_0(t/r_j)\,\bigl(1 - \zeta_0(8t)\bigr),
+\]
+so $0 \le \zeta_j \le 1$, $\zeta_j \equiv 1$ on $[2 r_j, 1/8]$, $\operatorname{supp}\zeta_j \subset [r_j, 1/4] \subset (0, 1/3)$, and $|\zeta_j^{(m)}(t)| \le C_m t^{-m}$ for every integer $m \ge 0$ and all $t > 0$. For $x \in \R^2 \setminus \{0\}$, write $\hat{r}(x) := x/|x| = (\cos\theta, \sin\theta)$ and $\hat{\theta}(x) := (-\sin\theta, \cos\theta)$, and define the radial-tangential traceless symmetric tensor
+\begin{equation}\label{eq:M-def}
+M(\theta) := 2\hat{r}(\theta)\otimes\hat{r}(\theta) - I = \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{pmatrix}.
+\end{equation}
+Because the closed disks $\overline{B_{1/4}(v)}$ ($v \in \Lambda_{\mathrm{hex}}$) are pairwise disjoint, the $\Lambda_{\mathrm{hex}}$-periodic matrix field
+\begin{equation}\label{eq:Bj-def}
+B_j(z) := \sum_{v \in \Lambda_{\mathrm{hex}}} \zeta_j(|z - v|)\, M\!\left(\arg(z - v)\right)
+\end{equation}
+(with each summand understood to be $0$ at $z = v$, where $\zeta_j(|z - v|)$ vanishes identically on $B_{r_j}(v)$) is well-defined and belongs to $C^\infty(\R^2; \Sym(2))$, with $\|B_j(z)\|_{\mathrm{op}} \le 1$ everywhere and $Q B_j(Q^T z) Q^T = B_j(z)$ for all $Q \in D_6$.
+
+Given $\delta \in (0, 1/4)$, define
+\begin{align}\label{eq:eta-A-def}
+c_0 &:= \min\!\left(\frac{1}{4},\, \frac{\delta}{4}\right), & \eta_j &:= c_0 2^{-k_j}, \nonumber\\
+A_J(y) &:= I + \sum_{j=1}^J \eta_j B_j(y / L_j), & A(y) &:= I + \sum_{j=1}^\infty \eta_j B_j(y / L_j),
+\end{align}
+with the convention $A_0 \equiv I$.
+
+\begin{lemma}[Regularity, $D_6$-symmetry, and Bohr modulus of $A$]\label{lem:A-props}
+The matrix fields $A_J$ and $A$ defined in~\eqref{eq:eta-A-def} satisfy:
+\begin{enumerate}
+\item For each $J \ge 0$, $A_J \in C^\infty(\R^2; \Sym(2))$ is $L_J \Lambda_{\mathrm{hex}}$-periodic, $D_6$-invariant ($Q A_J(Q^T y) Q^T = A_J(y)$ for all $Q \in D_6$), and satisfies $\|A_J - I\|_{L^\infty(\R^2)} \le \delta/8$ (in particular $(1-\delta)I \le A_J \le (1+\delta)I$).
+\item For every integer $m \ge 0$, $\|A - A_J\|_{C^m(\R^2)} \to 0$ as $J \to \infty$. Consequently, $A \in C^\infty(\R^2; \Sym(2))$ is limit-periodic in every $C^m$ norm, $A$ and all its derivatives $\nabla^m A$ are uniformly (Bohr) almost-periodic, $Q A(Q^T y) Q^T = A(y)$ for all $Q \in D_6$, and $\|A - I\|_{L^\infty(\R^2)} \le \delta/8$.
+\item For every $R \ge 1$, the Bohr almost-periodicity modulus~\eqref{eq:rho-def} satisfies $\rho_A(R) \le \omega(R)$.
+\item For every $J \ge 0$ and every $l > J$, $B_l(y/L_l) \equiv 0$ on $B_{r_{J+1} L_{J+1}}(0)$. In particular:
+\begin{itemize}
+\item $A(y) = A_J(y)$ for all $y \in B_{r_{J+1} L_{J+1}}(0)$, and
+\item $A(y) = A_{j-1}(y) + \eta_j M(\theta)$ on the annulus $\mathcal{A}_j := \{y \in \R^2 : R_j^- \le |y| \le R_j^+\}$ for every $j \ge 1$.
+\end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $L_1 \mid L_2 \mid \cdots \mid L_J$, each $B_j(\cdot/L_j)$ ($1 \le j \le J$) is $L_J \Lambda_{\mathrm{hex}}$-periodic and $D_6$-invariant, so $A_J$ has the same properties. Since $k_1 \ge 21$ and $k_1 < k_2 < \cdots$, we have
+\[
+\sum_{j=1}^\infty \eta_j \le c_0 \sum_{k=21}^\infty 2^{-k} = c_0 2^{-20} < \frac{\delta}{8}.
+\]
+Because $B_j$ is supported on $\{|z - v| \ge r_j\}$ with $|\nabla^m B_j(z)| \le C_m r_j^{-m}$, rescaling by $L_j$ gives $\|\nabla^m (B_j(\cdot/L_j))\|_{L^\infty(\R^2)} \le C_m (r_j L_j)^{-m}$. For $m = 0$ this is bounded by $1$, while for every $m \ge 1$, $(r_j L_j)^{-m} \to 0$ super-exponentially as $j \to \infty$ by~\eqref{eq:eps-decay}; hence $\sum_{j=1}^\infty \eta_j \|B_j(\cdot/L_j)\|_{C^m(\R^2)} < \infty$ for every $m \ge 0$, proving~(1) and~(2).
+
+For~(3), let $R \ge 1 = L_0$ and pick the unique index $J \ge 0$ such that $L_J \le R < L_{J+1}$. Given any $y \in \R^2$, if $J = 0$ set $z := 0$ (so $|z| = 0 \le R$ and $A_0(\cdot + y) = I = A_0(\cdot)$), whereas if $J \ge 1$ choose $v \in L_J \Lambda_{\mathrm{hex}}$ with $|y - v| \le \frac{1}{\sqrt{3}} L_J < L_J \le R$ and put $z := y - v$ (so $A_J(\cdot + v) = A_J(\cdot)$). In both cases we have
+\[
+\|A(\cdot + y) - A(\cdot + z)\|_{L^\infty(\R^2)} \le 2 \|A - A_J\|_{L^\infty(\R^2)} \le 2 \sum_{l = J+1}^\infty \eta_l.
+\]
+Taking the infimum over $|z| \le R$ and supremum over $y \in \R^2$ gives
+\[
+\rho_A(R) \le 2 c_0 \sum_{l = J+1}^\infty 2^{-k_l} \le 4 c_0 2^{-k_{J+1}} \le 2^{-k_{J+1}}.
+\]
+On the other hand, since $R < L_{J+1} < R_{k_{J+1}}^* = \sup\{r \ge 1 : \omega(r) \ge 2^{-k_{J+1}}\}$ and $\omega$ is non-increasing, we have $\omega(R) \ge \omega(L_{J+1}) \ge 2^{-k_{J+1}} \ge \rho_A(R)$, establishing~(3).
+
+For~(4), if $l \ge J + 1$ and $|y| < r_{J+1} L_{J+1}$, then by~\eqref{eq:nesting} we have $|y| < r_l L_l$ (since $r_l L_l$ is strictly increasing in $l$), so $|y / L_l| < r_l$ and hence $B_l(y/L_l) = 0$ because $\operatorname{supp}\zeta_l \subset [r_l, 1/4]$ and $\dist(0, \Lambda_{\mathrm{hex}}\setminus\{0\}) = 1$. On $\mathcal{A}_j = \{R_j^- \le |y| \le R_j^+\}$, since $R_j^+ = L_j/8 < r_{j+1} L_{j+1}$, all terms $l \ge j+1$ vanish, while $|y|/L_j \in [2 r_j, 1/8]$ implies $\zeta_j(|y|/L_j) = 1$, giving $B_j(y/L_j) = M(\theta)$ and $A(y) = A_{j-1}(y) + \eta_j M(\theta)$.
+\end{proof}
+
+\section{Uniform Homogenization Perturbation and Exact Scale-Invariant \texorpdfstring{$D_6$}{D6} Modes}\label{sec:modes}
+
+For any $L \Lambda_{\mathrm{hex}}$-periodic symmetric matrix field $B \in C^\infty(\R^2; \Sym(2))$ satisfying $\frac{1}{2}I \le B \le 2I$, write $Y_L := \R^2 / (L \Lambda_{\mathrm{hex}})$ and recall that its homogenized matrix $\Hom(B) \in \Sym(2)$ is characterized by
+\begin{equation}\label{eq:hom-var}
+\xi \cdot \Hom(B)\xi = \min_{\phi \in H^1(Y_L)} \fint_{Y_L} (\xi + \nabla\phi) \cdot B (\xi + \nabla\phi)\,dz \qquad (\xi \in \R^2),
+\end{equation}
+with the unique zero-mean minimizer $\phi_\xi \in H^1(Y_L)$ solving $-\divg(B(\xi + \nabla\phi_\xi)) = 0$ on $Y_L$.
+
+\begin{lemma}[Uniform Hellmann--Feynman perturbation and $D_6$-isotropy]\label{lem:hom-pert}
+Let $A_0 \in C^\infty(\R^2; \Sym(2))$ be $L \Lambda_{\mathrm{hex}}$-periodic and $D_6$-invariant, with $\|A_0 - I\|_{L^\infty(\R^2)} \le \delta_0 \le 1/8$. For any $M \in \Sym_0(2) := \{N \in \Sym(2) : \tr N = 0\}$ with $\|M\|_{\mathrm{op}} \le 1$ and any $\eta \in [-1/8, 1/8]$, define $\bar{A}(\eta, M) := \Hom(A_0 + \eta M)$. Then:
+\begin{enumerate}
+\item $\Hom(A_0) = \bar{a}_0 I$ for a scalar $\bar{a}_0 \in [1 - \delta_0, 1 + \delta_0]$.
+\item There exists a scalar $c_1(A_0) \in [1 - 4\delta_0^2, 1 + 4\delta_0^2] \subset [15/16, 17/16]$ such that the linear Fr\'echet derivative $\mathcal{L}_{A_0}[M] := \left.\frac{d}{d\eta}\right|_{\eta=0} \bar{A}(\eta, M)$ satisfies $\mathcal{L}_{A_0}[M] = c_1(A_0) M$ for every $M \in \Sym_0(2)$.
+\item Uniform second-order bound (independent of $L$ and $A_0$):
+\begin{equation}\label{eq:hom-taylor}
+\left\|\bar{A}(\eta, M) - \bigl(\bar{a}_0 I + c_1(A_0)\eta M\bigr)\right\|_{\mathrm{op}} \le 64\,\eta^2 \qquad \forall |\eta| \le \frac{1}{8}.
+\end{equation}
+\item In particular, setting $\bar{A}^{(j)}(\theta) := \Hom(A_{j-1} + \eta_j M(\theta))$ with $M(\theta)$ from~\eqref{eq:M-def}, $\theta \mapsto \bar{A}^{(j)}(\theta)$ is $C^\infty$ and $D_6$-covariant ($Q \bar{A}^{(j)}(\theta) Q^T = \bar{A}^{(j)}(\theta_Q)$ where $\hat{r}(\theta_Q) = Q\hat{r}(\theta)$ for $Q \in D_6$), and satisfies for every $m \in \{0, 1, 2\}$ and a universal constant $C > 0$:
+\begin{equation}\label{eq:hom-C2}
+\left\|\partial_\theta^m \Bigl(\bar{A}^{(j)}(\theta) - \bigl(\bar{a}_{j-1} I + c_1(A_{j-1})\eta_j M(\theta)\bigr)\Bigr)\right\|_{\mathrm{op}} \le C \eta_j^2 \qquad \forall \theta \in S^1.
+\end{equation}
+\item Finally, letting $\bar{a}_j I := \Hom(A_j)$, we have $|\bar{a}_j - \bar{a}_{j-1}| \le 2\eta_j$ for every $j \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $A_0$ is $D_6$-invariant, changing variables $z \mapsto Q^T z$ in~\eqref{eq:hom-var} shows $Q \Hom(A_0) Q^T = \Hom(A_0)$ for every $Q \in D_6$. A symmetric $2\times 2$ matrix commuting with $R_{\pi/3}$ must be a scalar multiple $\bar{a}_0 I$, and $(1-\delta_0)I \le A_0 \le (1+\delta_0)I$ implies $\bar{a}_0 \in [1-\delta_0, 1+\delta_0]$, giving~(1).
+
+For fixed $\xi \in \R^2$ with $|\xi| = 1$ and $M \in \Sym_0(2)$ with $\|M\|_{\mathrm{op}} \le 1$, let $\Psi(\eta) := \xi \cdot \bar{A}(\eta, M)\xi$ and let $\phi(\eta) \in H^1(Y_L)$ be the unique zero-mean minimizer of~\eqref{eq:hom-var} for $A_0 + \eta M$. For $|\eta| < 1/4$ we have $\frac{5}{8}I \le A_0 + \eta M \le \frac{11}{8}I$, so the map $\eta \mapsto \phi(\eta) \in H^1(Y_L)$ is real-analytic on $(-1/4, 1/4)$; moreover, on $[-1/8, 1/8]$ we have the sharper bounds $\frac{3}{4}I \le A_0 + \eta M \le \frac{5}{4}I$. Testing the cell equation $-\divg((A_0 + \eta M)(\xi + \nabla\phi(\eta))) = 0$ against $\phi(\eta)$ gives
+\[
+\frac{3}{4}\fint_{Y_L} |\xi + \nabla\phi(\eta)|^2 \le \fint_{Y_L} (\xi + \nabla\phi(\eta))\cdot(A_0+\eta M)(\xi+\nabla\phi(\eta)) \le \fint_{Y_L} \xi\cdot(A_0+\eta M)\xi \le \frac{5}{4},
+\]
+so $\|\xi + \nabla\phi(\eta)\|_{L^2_{\mathrm{av}}(Y_L)} \le \sqrt{5/3} < 2$. Differentiating the cell equation with respect to $\eta$ gives
+\begin{equation}\label{eq:dphi-eta}
+-\divg\bigl((A_0 + \eta M)\nabla \phi'(\eta)\bigr) = \divg\bigl(M(\xi + \nabla\phi(\eta))\bigr) \qquad \text{on } Y_L.
+\end{equation}
+Testing~\eqref{eq:dphi-eta} with $\phi'(\eta)$ yields $\frac{3}{4}\|\nabla\phi'(\eta)\|_{L^2_{\mathrm{av}}} \le \|M\|_{\mathrm{op}}\|\xi + \nabla\phi(\eta)\|_{L^2_{\mathrm{av}}} \le 2$, hence $\|\nabla\phi'(\eta)\|_{L^2_{\mathrm{av}}} \le \frac{8}{3}$. Differentiating $\Psi(\eta) = \fint_{Y_L} (\xi + \nabla\phi(\eta))\cdot(A_0 + \eta M)(\xi + \nabla\phi(\eta))$ and using the Euler--Lagrange equation gives the envelope identities
+\[
+\Psi'(\eta) = \fint_{Y_L} (\xi + \nabla\phi(\eta))\cdot M(\xi + \nabla\phi(\eta)), \qquad \Psi''(\eta) = -2\fint_{Y_L} \nabla\phi'(\eta)\cdot(A_0 + \eta M)\nabla\phi'(\eta).
+\]
+Consequently $|\Psi''(\eta)| \le 2 \cdot \frac{5}{4} \cdot \left(\frac{8}{3}\right)^2 < 18$. By Taylor's theorem and polarization for symmetric $2\times 2$ matrices, $\|R\|_{\mathrm{op}} = \sup_{|\xi|=1} |\xi \cdot R \xi|$, so~\eqref{eq:hom-taylor} holds (with room to spare: $9\eta^2 \le 64\eta^2$).
+
+To verify~(2), note that $\mathcal{L}_{A_0} : \Sym_0(2) \to \Sym(2)$ is linear and $D_6$-equivariant: $\mathcal{L}_{A_0}[Q M Q^T] = Q \mathcal{L}_{A_0}[M] Q^T$ for all $Q \in D_6$. Let $E_1 := \mathrm{diag}(1, -1)$ and $E_2 := \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ be the standard basis of $\Sym_0(2)$. Since $S E_1 S^T = E_1$ and $S E_2 S^T = -E_2$, the matrix $\mathcal{L}_{A_0}[E_1]$ commutes with $S$ and is therefore diagonal: $\mathcal{L}_{A_0}[E_1] = \alpha I + c_1 E_1$. Under conjugation by $R_{\pi/3}$, $E_1 \mapsto -\frac{1}{2} E_1 + \frac{\sqrt{3}}{2} E_2$, so summing over the three rotations $I, R_{\pi/3}, R_{2\pi/3}$ yields $E_1 + R_{\pi/3} E_1 R_{\pi/3}^T + R_{2\pi/3} E_1 R_{2\pi/3}^T = 0$, whence $3\alpha I = 0$, i.e.\ $\alpha = 0$ and $\mathcal{L}_{A_0}[E_1] = c_1 E_1$. Applying $R_{\pi/3}$ immediately gives $\mathcal{L}_{A_0}[E_2] = c_1 E_2$, hence $\mathcal{L}_{A_0}[M] = c_1 M$ for every $M \in \Sym_0(2)$. Evaluating at $M = E_1$, $\xi = e_1$, and writing $\phi_{e_1} = \phi(0)$:
+\[
+c_1(A_0) = \fint_{Y_L} (e_1 + \nabla\phi_{e_1})\cdot E_1(e_1 + \nabla\phi_{e_1}) = 1 + \fint_{Y_L}\bigl((\partial_1 \phi_{e_1})^2 - (\partial_2 \phi_{e_1})^2\bigr),
+\]
+because $\fint_{Y_L} \partial_1 \phi_{e_1} = 0$. Testing $-\divg(A_0 \nabla\phi_{e_1}) = \divg((A_0 - I)e_1)$ with $\phi_{e_1}$ yields $(1-\delta_0)\|\nabla\phi_{e_1}\|_{L^2_{\mathrm{av}}} \le \delta_0$, so $\|\nabla\phi_{e_1}\|_{L^2_{\mathrm{av}}} \le \frac{8}{7}\delta_0 \le 2\delta_0$ and $|c_1(A_0) - 1| \le \|\nabla\phi_{e_1}\|_{L^2_{\mathrm{av}}}^2 \le 4\delta_0^2 \le \frac{1}{16}$.
+
+For~(4), set $A_0 = A_{j-1}$ and $M(\theta) = \cos(2\theta)E_1 + \sin(2\theta)E_2$. Writing $R_j(\theta) := \bar{A}^{(j)}(\theta) - \bar{a}_{j-1}I - c_1(A_{j-1})\eta_j M(\theta)$, the $m=0$ bound is~\eqref{eq:hom-taylor}. For $m=1, 2$, write $\phi(\eta, \theta)$ for the corrector of $A_{j-1} + \eta M(\theta)$ and observe that $\Psi(\eta, \theta) := \xi\cdot\bar{A}(\eta, M(\theta))\xi$ satisfies
+\[
+\Psi(\eta_j, \theta) - \Psi(0, \theta) - \eta_j \partial_\eta \Psi(0, \theta) = \int_0^{\eta_j} (\eta_j - s)\,\partial_\eta^2 \Psi(s, \theta)\,ds.
+\]
+Differentiating both the cell equation $-\divg((A_{j-1} + s M(\theta))(\xi + \nabla\phi(s, \theta))) = 0$ and~\eqref{eq:dphi-eta} once and twice in $\theta$ (noting $\|\partial_\theta^m M(\theta)\|_{\mathrm{op}} \le 2^m$ and $\partial_\theta(A_{j-1} + s M(\theta)) = s \partial_\theta M(\theta)$) yields uniform $L^2_{\mathrm{av}}(Y_{L_{j-1}})$ bounds $\|\nabla \partial_\theta^m \phi(s, \theta)\|_{L^2_{\mathrm{av}}} + \|\nabla \partial_\theta^m \partial_s \phi(s, \theta)\|_{L^2_{\mathrm{av}}} \le C$ for $m \in \{1, 2\}$ and $|s| \le 1/8$, hence $|\partial_\theta^m \partial_s^2 \Psi(s, \theta)| \le C$, and integrating over $s \in [0, \eta_j]$ gives~\eqref{eq:hom-C2}.
+
+Finally, for~(5), since $L_{j-1} \mid L_j$, the $Y_{L_{j-1}}$-periodic minimizer $\phi_{e_1}^{(j-1)}$ of~\eqref{eq:hom-var} for $A_{j-1}$ belongs to $H^1(Y_{L_j})$ and solves the Euler--Lagrange equation $-\divg(A_{j-1}(e_1 + \nabla\phi_{e_1}^{(j-1)})) = 0$ on $Y_{L_j}$, so it also minimizes the convex functional~\eqref{eq:hom-var} over $H^1(Y_{L_j})$ with the same cell average $\bar{a}_{j-1}$. Since $\|A_j - A_{j-1}\|_{L^\infty} \le \eta_j$, plugging $\phi_{e_1}^{(j-1)}$ into~\eqref{eq:hom-var} on $Y_{L_j}$ for $A_j$ and the $Y_{L_j}$-periodic minimizer $\phi_{e_1}^{(j)}$ of $A_j$ into~\eqref{eq:hom-var} on $Y_{L_j}$ for $A_{j-1}$ gives $|\bar{a}_j - \bar{a}_{j-1}| \le \eta_j \max(\|e_1 + \nabla\phi_{e_1}^{(j-1)}\|_{L^2_{\mathrm{av}}(Y_{L_j})}^2, \|e_1 + \nabla\phi_{e_1}^{(j)}\|_{L^2_{\mathrm{av}}(Y_{L_j})}^2) \le 2\eta_j$.
+\end{proof}
+
+Next, we construct exact scale-invariant homogeneous solutions of $-\divg(\bar{A}(\theta)\nabla w) = 0$ on $\R^2 \setminus \{0\}$ for any $L_0 \Lambda_{\mathrm{hex}}$-periodic $D_6$-invariant matrix field $A_0 \in C^\infty(\R^2; \Sym(2))$ with $\|A_0 - I\|_{L^\infty} \le 1/8$ and any sufficiently small $\eta \in (0, \eta_*]$ (with $\eta_* \in (0, 1/8)$ universal, specified in Lemma~\ref{lem:mode}), where $\bar{A}(\theta) := \Hom(A_0 + \eta M(\theta))$, $\bar{a}_0 I := \Hom(A_0)$, and $c_1 := c_1(A_0) \in [15/16, 17/16]$. Define the polar entries of $\bar{A}(\theta)$ by
+\begin{equation}\label{eq:polar-entries}
+a_{rr}(\theta) := \hat{r}(\theta)\cdot \bar{A}(\theta)\hat{r}(\theta), \qquad a_{r\theta}(\theta) := \hat{r}(\theta)\cdot \bar{A}(\theta)\hat{\theta}(\theta), \qquad a_{\theta\theta}(\theta) := \hat{\theta}(\theta)\cdot \bar{A}(\theta)\hat{\theta}(\theta).
+\end{equation}
+By Lemma~\ref{lem:hom-pert}(4) and $M(\theta)\hat{r} = \hat{r}$, $M(\theta)\hat{\theta} = -\hat{\theta}$, these smooth $2\pi$-periodic functions satisfy
+\begin{equation}\label{eq:polar-est}
+\|a_{rr} - (\bar{a}_0 + c_1\eta)\|_{C^2(S^1)} + \|a_{\theta\theta} - (\bar{a}_0 - c_1\eta)\|_{C^2(S^1)} + \|a_{r\theta}\|_{C^2(S^1)} \le C \eta^2,
+\end{equation}
+with $\bar{a}_0 \in [7/8, 9/8]$ and a universal constant $C > 0$.
+
+Consider the closed reflection-symmetry subspaces of $H^2(S^1)$ and $L^2(S^1)$:
+\begin{align*}
+\mathcal{H}_{\mathrm{oe}} &:= \bigl\{\psi \in H^2(S^1) : \psi(-\theta) = \psi(\theta),\; \psi(\pi - \theta) = -\psi(\theta)\bigr\}, \\
+\mathcal{L}_{\mathrm{oe}} &:= \bigl\{g \in L^2(S^1) : g(-\theta) = g(\theta),\; g(\pi - \theta) = -g(\theta)\bigr\}
+\end{align*}
+(corresponding to functions on $\R^2$ that are odd in $x_1$ and even in $x_2$). Under $S = \mathrm{diag}(1,-1)$, $\theta \mapsto -\theta$ maps $\hat{r} \mapsto S\hat{r}$ and $\hat{\theta} \mapsto -S\hat{\theta}$; under $-S = \mathrm{diag}(-1,1)$, $\theta \mapsto \pi - \theta$ maps $\hat{r} \mapsto (-S)\hat{r}$ and $\hat{\theta} \mapsto -(-S)\hat{\theta}$. By $D_6$-covariance of $\bar{A}(\theta)$, both $a_{rr}$ and $a_{\theta\theta}$ are even under $\theta \mapsto -\theta$ and $\theta \mapsto \pi - \theta$, while $a_{r\theta}$ is \emph{odd} under both reflections.
+
+In polar coordinates, a homogeneous function $w(r, \theta) = r^\alpha \psi(\theta)$ solves $-\divg(\bar{A}(\theta)\nabla w) = 0$ on $\R^2 \setminus \{0\}$ if and only if $\mathcal{Q}(\alpha)\psi = 0$, where
+\begin{equation}\label{eq:Q-pencil}
+\mathcal{Q}(\alpha)\psi := -\partial_\theta\bigl(a_{\theta\theta}\psi'\bigr) - \alpha\bigl(\partial_\theta(a_{r\theta}\psi) + a_{r\theta}\psi'\bigr) - \alpha^2 a_{rr}\psi.
+\end{equation}
+Because $a_{r\theta}$ is odd under both reflections, $\mathcal{Q}(\alpha)$ maps $\mathcal{H}_{\mathrm{oe}}$ into $\mathcal{L}_{\mathrm{oe}}$ for every $\alpha \in \R$.
+
+\begin{lemma}[Exact $D_6$ scale-invariant modes via the real Implicit Function Theorem]\label{lem:mode}
+There exist universal constants $\eta_* \in (0, 1/8)$ and $C_*' > 0$ such that for every $L_0 \Lambda_{\mathrm{hex}}$-periodic $D_6$-invariant $A_0 \in C^\infty(\R^2; \Sym(2))$ with $\|A_0 - I\|_{L^\infty} \le 1/8$ and every $\eta \in (0, \eta_*]$, there exist unique pairs $(\alpha^+, \psi^+) \in (1/2, 3/2) \times \mathcal{H}_{\mathrm{oe}}$ and $(-\alpha^-, \psi^-) \in (-3/2, -1/2) \times \mathcal{H}_{\mathrm{oe}}$ satisfying
+\begin{equation}\label{eq:mode-eq}
+\mathcal{Q}(\alpha^+)\psi^+ = 0, \qquad \mathcal{Q}(-\alpha^-)\psi^- = 0, \qquad \int_0^{2\pi} \psi^\pm(\theta)\cos\theta\,d\theta = \pi,
+\end{equation}
+and moreover
+\begin{equation}\label{eq:mode-est}
+\left|\alpha^\pm - \left(1 - \frac{c_1}{\bar{a}_0}\eta\right)\right| \le C_*' \eta^2, \qquad \|\psi^\pm - \cos\theta\|_{C^2(S^1)} \le C_*' \eta^2.
+\end{equation}
+In particular, shrinking $\eta_*$ if necessary (so that $\eta_* \le \frac{1}{8 C_*'}$ and $\frac{\pi}{2} C_*' \eta_*^2 \le \frac{1}{4}$), we have
+\begin{equation}\label{eq:alpha-gap}
+\frac{1}{2}\eta \le 1 - \alpha^\pm \le 2\eta \qquad \text{and} \qquad \frac{3}{4}\cos\theta \le \psi^\pm(\theta) \le \frac{5}{4}\cos\theta \quad \forall \theta \in [-\pi/2, \pi/2].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Divide~\eqref{eq:Q-pencil} by $\bar{a}_0 \in [7/8, 9/8]$ and set $h_1(\theta) := \bar{a}_0^{-1} a_{\theta\theta}(\theta) - 1$, $h_2(\theta) := \bar{a}_0^{-1} a_{r\theta}(\theta)$, and $h_3(\theta) := \bar{a}_0^{-1} a_{rr}(\theta) - 1$. Let $\mathcal{E}$ be the real Banach space of triples $h = (h_1, h_2, h_3) \in C^1(S^1)^3$ such that $h_1, h_3$ are even and $h_2$ is odd under both $\theta \mapsto -\theta$ and $\theta \mapsto \pi - \theta$, endowed with the $C^1(S^1)$ norm. By~\eqref{eq:polar-est}, there is a universal constant $C_0 > 0$ such that $\|h\|_{C^1(S^1)} \le C_0 \eta$ for all $\eta \in (0, 1/8]$. Define the smooth map $\mathcal{F} : \R \times \mathcal{H}_{\mathrm{oe}} \times \mathcal{E} \to \mathcal{L}_{\mathrm{oe}} \times \R$ by
+\[
+\mathcal{F}(\alpha, \psi; h) := \left( -\partial_\theta\bigl((1+h_1)\psi'\bigr) - \alpha\bigl(\partial_\theta(h_2\psi) + h_2\psi'\bigr) - \alpha^2(1+h_3)\psi,\; \int_0^{2\pi} \psi(\theta)\cos\theta\,d\theta - \pi \right).
+\]
+At $(\alpha, \psi; h) = (\pm 1, \cos\theta; 0)$, we have $\mathcal{F}(\pm 1, \cos\theta; 0) = (0, 0)$, and the Fr\'echet derivative with respect to $(\alpha, \psi)$ is
+\[
+D_{(\alpha,\psi)}\mathcal{F}(\pm 1, \cos\theta; 0)[\dot{\alpha}, \dot{\psi}] = \left((-\partial_\theta^2 - 1)\dot{\psi} \mp 2\dot{\alpha}\cos\theta,\; \int_0^{2\pi} \dot{\psi}(\theta)\cos\theta\,d\theta\right).
+\]
+On $\mathcal{H}_{\mathrm{oe}}$, the Fourier basis is $\{\cos((2m+1)\theta)\}_{m=0}^\infty$, on which $-\partial_\theta^2 - 1$ has eigenvalues $(2m+1)^2 - 1 = 4m(m+1)$ ($0$ for $m=0$, and $\ge 8$ for all $m \ge 1$). Thus for any $(g, \beta) \in \mathcal{L}_{\mathrm{oe}} \times \R$, testing against $\cos\theta$ uniquely determines $\dot{\alpha} = \mp \frac{1}{2\pi}\int_0^{2\pi} g(\theta)\cos\theta\,d\theta$, and $(-\partial_\theta^2 - 1)\dot{\psi} = g \pm 2\dot{\alpha}\cos\theta \perp \cos\theta$ has a unique solution $\dot{\psi} \in \mathcal{H}_{\mathrm{oe}}$ with $\int_0^{2\pi} \dot{\psi}\cos\theta = \beta$ and $\|\dot{\psi}\|_{H^2(S^1)} + |\dot{\alpha}| \le C(\|g\|_{L^2(S^1)} + |\beta|)$.
+
+By the real Implicit Function Theorem on Banach spaces applied separately around $(+1, \cos\theta; 0)$ and $(-1, \cos\theta; 0)$, there exist universal constants $\eta_* > 0$, $\rho_0 > 0$, and $C > 0$ such that whenever $\|h\|_{C^1(S^1)} \le C_0 \eta_*$, there exist unique solutions $(\alpha^+(h), \psi^+(h))$ and $(-\alpha^-(h), \psi^-(h))$ of $\mathcal{F}(\alpha, \psi; h) = (0, 0)$ in the $\rho_0$-balls of $\R \times \mathcal{H}_{\mathrm{oe}}$ centered at $(+1, \cos\theta)$ and $(-1, \cos\theta)$, depending $C^2$-smoothly on $h$. Moreover, shrinking $\eta_*$ if necessary ensures global uniqueness across $(1/2, 3/2) \times \mathcal{H}_{\mathrm{oe}}$ and $(-3/2, -1/2) \times \mathcal{H}_{\mathrm{oe}}$: indeed, writing any normalized solution $\psi \in \mathcal{H}_{\mathrm{oe}}$ as $\psi = \cos\theta + u$ with $u \perp \cos\theta$ gives
+\[
+(-\partial_\theta^2 - \alpha^2)u = (\alpha^2 - 1)\cos\theta + \mathcal{R}_h(\alpha, \psi), \qquad \|\mathcal{R}_h(\alpha, \psi)\|_{L^2(S^1)} \le C\|h\|_{C^1(S^1)}(1 + \|u\|_{H^2(S^1)})
+\]
+for all $|\alpha| \in [1/2, 3/2]$. On $\{\cos((2m+1)\theta)\}_{m \ge 1}$ we have $(2m+1)^2 - \alpha^2 \ge 9 - \frac{9}{4} > 6$, so projecting onto $\cos\theta^\perp$ yields $\|u\|_{H^2(S^1)} \le C\|h\|_{C^1(S^1)}(1 + \|u\|_{H^2(S^1)})$ (hence $\|u\|_{H^2(S^1)} \le C\|h\|_{C^1(S^1)}$ for small $\eta_*$), and testing against $\cos\theta$ then yields $|\alpha^2 - 1| \le C\|h\|_{C^1(S^1)}$, forcing $(\alpha, \psi)$ into the corresponding $\rho_0$-ball. Expanding around the purely radial perturbation $h_{\mathrm{rad}} := (-\frac{c_1}{\bar{a}_0}\eta,\, 0,\, +\frac{c_1}{\bar{a}_0}\eta)$, for which $h_2 = 0$ so the exact solutions are trivially
+\[
+\psi^\pm(h_{\mathrm{rad}}) = \cos\theta, \qquad \alpha^\pm(h_{\mathrm{rad}}) = \left(\frac{1 - (c_1/\bar{a}_0)\eta}{1 + (c_1/\bar{a}_0)\eta}\right)^{1/2} = 1 - \frac{c_1}{\bar{a}_0}\eta + O(\eta^2),
+\]
+and using $\|h - h_{\mathrm{rad}}\|_{C^1(S^1)} \le C\eta^2$ from~\eqref{eq:polar-est}, we obtain
+\[
+|\alpha^\pm - \alpha^\pm(h_{\mathrm{rad}})| + \|\psi^\pm - \cos\theta\|_{H^2(S^1)} \le C\eta^2.
+\]
+Finally, since $H^2(S^1) \hookrightarrow C^1(S^1)$ continuously and $1 + h_1 = \bar{a}_0^{-1} a_{\theta\theta} \ge \frac{1}{2}$ on $S^1$, subtracting the equation for $\cos\theta$ at $h_{\mathrm{rad}}$ from $\mathcal{Q}(\pm\alpha^\pm)\psi^\pm = 0$ and solving algebraically for $(\psi^\pm - \cos\theta)''$ (using $\|h - h_{\mathrm{rad}}\|_{C^1(S^1)} \le C\eta^2$) upgrades $\|\psi^\pm - \cos\theta\|_{H^2(S^1)} \le C\eta^2$ directly to $\|\psi^\pm - \cos\theta\|_{C^2(S^1)} \le C_*' \eta^2$. Since $c_1/\bar{a}_0 \in [\frac{15/16}{9/8}, \frac{17/16}{7/8}] = [\frac{5}{6}, \frac{17}{14}]$, the exponent bound in~\eqref{eq:alpha-gap} follows immediately. For the pointwise comparison on $[-\pi/2, \pi/2]$, note that $\psi^\pm \in \mathcal{H}_{\mathrm{oe}}$ implies $\psi^\pm(\pm\pi/2) = 0$; applying the mean value theorem to $\psi^\pm(\theta) - \cos\theta$ from the nearer of $\pm\pi/2$ and using $\frac{\pi}{2} - |\theta| \le \frac{\pi}{2}\cos\theta$ on $[-\pi/2, \pi/2]$ gives $|\psi^\pm(\theta) - \cos\theta| \le \frac{\pi}{2} C_*' \eta^2 \cos\theta \le \frac{1}{4}\cos\theta$.
+\end{proof}
+
+In Sections~\ref{sec:profile}--\ref{sec:proof-main}, applying Lemma~\ref{lem:mode} to $A_0 = A_{j-1}$ and $\eta = \eta_j$ (assuming $k_{\mathrm{init}}$ is chosen large enough that $\eta_1 \le \eta_*$), we abbreviate the positive-exponent mode by $(\alpha_j, \psi_j) := (\alpha_j^+, \psi_j^+)$.
+
+\section{Correctors, Stream Functions, and the Two-Scale Approximation}\label{sec:profile}
+
+For each $j \ge 0$ and $k \in \{1, 2\}$, let $\chi_j^{(k)} \in H^1(Y_{L_j})$ be the unique zero-mean periodic corrector for $A_j$:
+\[
+-\divg\bigl(A_j(e_k + \nabla\chi_j^{(k)})\bigr) = 0 \quad \text{on } Y_{L_j}, \qquad \fint_{Y_{L_j}} \chi_j^{(k)} = 0.
+\]
+Set $q_j^{(k)} := A_j(e_k + \nabla\chi_j^{(k)}) - \bar{a}_j e_k$. Since $\divg q_j^{(k)} = 0$ and $\fint_{Y_{L_j}} q_j^{(k)} = 0$ on the flat 2-torus $Y_{L_j}$, there exists a unique zero-mean scalar stream function (flux corrector) $\psi_j^{(k)} \in H^1(Y_{L_j})$ such that
+\begin{equation}\label{eq:stream-def}
+\nabla^\perp \psi_j^{(k)} = q_j^{(k)}, \qquad \text{where } \nabla^\perp \psi := (-\partial_2 \psi, \partial_1 \psi)
+\end{equation}
+(constructed directly via Fourier series on $Y_{L_j}$, or by solving $-\Delta \psi_j^{(k)} = \partial_2 (q_j^{(k)})_1 - \partial_1 (q_j^{(k)})_2$ on $Y_{L_j}$). Similarly, for each $j \ge 1$ and $\theta \in S^1$, let $\chi_{j-1}^{(k)}(\cdot; \theta) \in H^1(Y_{L_{j-1}})$ and $\psi_{j-1}^{(k)}(\cdot; \theta) \in H^1(Y_{L_{j-1}})$ be the unique zero-mean periodic corrector and stream function for the $\theta$-frozen matrix $A_{j-1}(z) + \eta_j M(\theta)$ on $Y_{L_{j-1}}$, so that
+\begin{equation}\label{eq:stream-theta}
+\bigl(A_{j-1}(z) + \eta_j M(\theta)\bigr)\bigl(e_k + \nabla_z \chi_{j-1}^{(k)}(z;\theta)\bigr) - \bar{A}^{(j)}(\theta)e_k = \nabla_z^\perp \psi_{j-1}^{(k)}(z;\theta).
+\end{equation}
+
+\begin{lemma}[Uniform and incremental corrector estimates]\label{lem:correctors}
+There exists a universal constant $C_1 > 0$ (independent of $j, L_j, \theta$) such that for all $j \ge 1$, $k \in \{1, 2\}$, and $\theta \in S^1$:
+\begin{enumerate}
+\item \emph{(Uniform scale-normalized bounds)}
+\begin{equation}\label{eq:corr-unif}
+\|\nabla_z \chi_{j-1}^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_{j-1}})} + \|\nabla_z \psi_{j-1}^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_{j-1}})} + L_{j-1}^{-1}\bigl(\|\chi_{j-1}^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_{j-1}})} + \|\psi_{j-1}^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_{j-1}})}\bigr) \le C_1,
+\end{equation}
+and the same bound holds for $\chi_{j-1}^{(k)}(\cdot;\theta)$ and $\psi_{j-1}^{(k)}(\cdot;\theta)$ uniformly in $\theta \in S^1$. Moreover, for $m \in \{1, 2\}$, their $\theta$-derivatives satisfy the $O(\eta_j)$ estimates
+\begin{multline}\label{eq:corr-theta}
+\sup_{\theta \in S^1}\Bigl(\|\nabla_z \partial_\theta^m \chi_{j-1}^{(k)}(\cdot;\theta)\|_{L^2_{\mathrm{av}}(Y_{L_{j-1}})} + \|\nabla_z \partial_\theta^m \psi_{j-1}^{(k)}(\cdot;\theta)\|_{L^2_{\mathrm{av}}(Y_{L_{j-1}})} \\
++ L_{j-1}^{-1}\|\partial_\theta^m \chi_{j-1}^{(k)}(\cdot;\theta)\|_{L^2_{\mathrm{av}}(Y_{L_{j-1}})} + L_{j-1}^{-1}\|\partial_\theta^m \psi_{j-1}^{(k)}(\cdot;\theta)\|_{L^2_{\mathrm{av}}(Y_{L_{j-1}})}\Bigr) \le C_1 \eta_j,
+\end{multline}
+and their differences from $\chi_{j-1}^{(k)}, \psi_{j-1}^{(k)}$ satisfy
+\begin{multline}\label{eq:corr-theta-diff}
+\sup_{\theta \in S^1}\Bigl(\|\nabla_z(\chi_{j-1}^{(k)}(\cdot;\theta) - \chi_{j-1}^{(k)})\|_{L^2_{\mathrm{av}}} + \|\nabla_z(\psi_{j-1}^{(k)}(\cdot;\theta) - \psi_{j-1}^{(k)})\|_{L^2_{\mathrm{av}}} \\
++ L_{j-1}^{-1}\|\chi_{j-1}^{(k)}(\cdot;\theta) - \chi_{j-1}^{(k)}\|_{L^2_{\mathrm{av}}} + L_{j-1}^{-1}\|\psi_{j-1}^{(k)}(\cdot;\theta) - \psi_{j-1}^{(k)}\|_{L^2_{\mathrm{av}}}\Bigr) \le C_1 \eta_j.
+\end{multline}
+\item \emph{(Incremental split across scales $L_{j-1} \to L_j$)} Defining $\delta\chi_j^{(k)} := \chi_j^{(k)} - \chi_{j-1}^{(k)}$ and $\delta\psi_j^{(k)} := \psi_j^{(k)} - \psi_{j-1}^{(k)}$ on $Y_{L_j}$, we have
+\begin{equation}\label{eq:corr-inc}
+\|\nabla \delta\chi_j^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_j})} + L_j^{-1}\|\delta\chi_j^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_j})} + \|\nabla \delta\psi_j^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_j})} + L_j^{-1}\|\delta\psi_j^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_j})} \le C_1 \eta_j.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All estimates follow from standard $L^2$ energy inequalities and the rescaled Poincar\'e inequality on $Y_L = \R^2/(L\Lambda_{\mathrm{hex}})$, namely $L^{-1}\|g\|_{L^2_{\mathrm{av}}(Y_L)} \le C_{\mathrm{P}}\|\nabla g\|_{L^2_{\mathrm{av}}(Y_L)}$ for every zero-mean $g \in H^1(Y_L)$, where $C_{\mathrm{P}}$ depends only on the unit torus $\R^2/\Lambda_{\mathrm{hex}}$.
+
+For~\eqref{eq:corr-unif}, uniform ellipticity $\frac{3}{4}I \le A_{j-1} \le \frac{5}{4}I$ gives $\|\nabla \chi_{j-1}^{(k)}\|_{L^2_{\mathrm{av}}} \le 2$, hence $\|q_{j-1}^{(k)}\|_{L^2_{\mathrm{av}}} \le 6$. Because $|\nabla \psi_{j-1}^{(k)}| = |\nabla^\perp \psi_{j-1}^{(k)}| = |q_{j-1}^{(k)}|$ pointwise, Poincar\'e yields $L_{j-1}^{-1}\|\psi_{j-1}^{(k)}\|_{L^2_{\mathrm{av}}} \le 6 C_{\mathrm{P}}$; the identical estimate holds for $\chi_{j-1}^{(k)}(\cdot;\theta)$ and $\psi_{j-1}^{(k)}(\cdot;\theta)$. Differentiating the $\theta$-frozen cell equation for $A_{j-1} + \eta_j M(\theta)$ once and twice in $\theta$ (using $\|\partial_\theta^m(\eta_j M(\theta))\|_{\mathrm{op}} \le 2^m \eta_j$ for $m \in \{1, 2\}$) gives $\|\nabla_z \partial_\theta^m \chi_{j-1}^{(k)}(\cdot;\theta)\|_{L^2_{\mathrm{av}}} \le C\eta_j$. Differentiating~\eqref{eq:stream-theta} in $\theta$ and using $|\nabla_z \partial_\theta^m \psi_{j-1}^{(k)}| = |\nabla_z^\perp \partial_\theta^m \psi_{j-1}^{(k)}|$ together with $\|\partial_\theta^m \bar{A}^{(j)}(\theta)\|_{\mathrm{op}} \le C\eta_j$ (by Lemma~\ref{lem:hom-pert}(4)) yields $\|\nabla_z \partial_\theta^m \psi_{j-1}^{(k)}(\cdot;\theta)\|_{L^2_{\mathrm{av}}} \le C\eta_j$, and Poincar\'e on $Y_{L_{j-1}}$ gives~\eqref{eq:corr-theta}. Similarly, subtracting the cell equation and~\eqref{eq:stream-def} for $A_{j-1}$ from those for $A_{j-1} + \eta_j M(\theta)$ (using $\|\bar{A}^{(j)}(\theta) - \bar{a}_{j-1} I\|_{\mathrm{op}} \le C\eta_j$ from Lemma~\ref{lem:hom-pert}(4)) yields~\eqref{eq:corr-theta-diff}.
+
+For~(2), because $L_{j-1} \mid L_j$, both $\chi_{j-1}^{(k)}$ and $\psi_{j-1}^{(k)}$ are $L_j \Lambda_{\mathrm{hex}}$-periodic with zero mean on $Y_{L_j}$. Subtracting the cell equations for $A_j$ and $A_{j-1}$ gives
+\[
+-\divg\bigl(A_j \nabla \delta\chi_j^{(k)}\bigr) = \divg\bigl((A_j - A_{j-1})(e_k + \nabla\chi_{j-1}^{(k)})\bigr) \qquad \text{on } Y_{L_j}.
+\]
+Since $\|A_j - A_{j-1}\|_{L^\infty} \le \eta_j$ and $\|e_k + \nabla\chi_{j-1}^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_j})} = \|e_k + \nabla\chi_{j-1}^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_{j-1}})} \le 3$, testing against $\delta\chi_j^{(k)}$ gives $\|\nabla \delta\chi_j^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_j})} \le 4\eta_j$, and Poincar\'e on $Y_{L_j}$ gives $L_j^{-1}\|\delta\chi_j^{(k)}\|_{L^2_{\mathrm{av}}(Y_{L_j})} \le 4 C_{\mathrm{P}}\eta_j$. Finally, by~\eqref{eq:stream-def},
+\[
+\nabla^\perp \delta\psi_j^{(k)} = (A_j - A_{j-1})(e_k + \nabla\chi_{j-1}^{(k)}) + A_j \nabla\delta\chi_j^{(k)} - (\bar{a}_j - \bar{a}_{j-1})e_k.
+\]
+Using $|\nabla \delta\psi_j^{(k)}| = |\nabla^\perp \delta\psi_j^{(k)}|$, Lemma~\ref{lem:hom-pert}(5) ($|\bar{a}_j - \bar{a}_{j-1}| \le 2\eta_j$), and Poincar\'e on $Y_{L_j}$ yields~\eqref{eq:corr-inc}.
+\end{proof}
+
+We also record an elementary cell-covering $L^2$-average lemma for periodic functions evaluated on large dyadic annuli.
+
+\begin{lemma}[Annular average of $\theta$-dependent periodic functions]\label{lem:ann-avg}
+Let $L > 0$, $\rho \ge 4L$, and $\mathcal{D} := \{y \in \R^2 : \rho \le |y| \le 2\rho\}$. Suppose $g : \R^2 \times S^1 \to \R$ is measurable in $z$, $L\Lambda_{\mathrm{hex}}$-periodic in $z$, and $C^1$ in $\theta \in S^1$, with finite section norms on the right-hand side below. Then
+\begin{equation}\label{eq:ann-avg}
+\left(\fint_{\mathcal{D}} |g(y, \arg y)|^2\,dy\right)^{1/2} \le C_2 \sup_{\theta \in S^1}\left(\|g(\cdot, \theta)\|_{L^2_{\mathrm{av}}(Y_L)} + \|\partial_\theta g(\cdot, \theta)\|_{L^2_{\mathrm{av}}(Y_L)}\right),
+\end{equation}
+where $C_2 > 0$ is a universal constant.
+\end{lemma}
+
+\begin{proof}
+Represent $Y_L$ by the fundamental parallelogram $\{s_1 L v_1 + s_2 L v_2 : s_1, s_2 \in [0, 1)\}$ (of diameter $\sqrt{3}L < \rho/2$), and cover $\mathcal{D}$ by finitely many translated cells $v + Y_L$ ($v \in L\Lambda_{\mathrm{hex}}$) intersecting $\mathcal{D}$; since $\rho \ge 4L$, their number is at most $C(\rho/L)^2$, and each lies in $\{\frac{1}{2}\rho \le |y| \le 3\rho\}$. On a single cell $v + Y_L$, fix any $\theta_v \in S^1$. By the fundamental theorem of calculus in $\theta$ and Cauchy--Schwarz,
+\[
+|g(y, \arg y)|^2 \le 2|g(y, \theta_v)|^2 + 2 \left(\int_0^{2\pi} |\partial_\theta g(y, s)|\,ds\right)^2 \le 2|g(y, \theta_v)|^2 + 4\pi \int_0^{2\pi} |\partial_\theta g(y, s)|^2\,ds.
+\]
+Integrating over $y \in v + Y_L$ and applying Fubini's theorem to the second term yields
+\[
+\fint_{v+Y_L} |g(y, \arg y)|^2\,dy \le (2 + 8\pi^2)\sup_{\theta \in S^1}\bigl(\|g(\cdot,\theta)\|_{L^2_{\mathrm{av}}(Y_L)}^2 + \|\partial_\theta g(\cdot,\theta)\|_{L^2_{\mathrm{av}}(Y_L)}^2\bigr).
+\]
+Summing over the $\le C(\rho/L)^2$ cells and dividing by $|\mathcal{D}| = 3\pi\rho^2$ proves~\eqref{eq:ann-avg}.
+\end{proof}
+
+We now construct the explicit macroscopic profile $w_J$ and two-scale approximation $\tilde{w}_J$ on $B_{2 R_J^+}(0)$ for any integers $1 \le j_0 \le J$ (when $j_0 = J$, all $j < J$ zones below are vacuous). Fix a smooth transition function $\phi \in C^\infty(\R)$ with $0 \le \phi \le 1$, $\phi(t) = 0$ for $t \le 1$, and $\phi(t) = 1$ for $t \ge 2$.
+
+Define the amplitude sequence inductively starting from $\gamma_{j_0} := 1$ by
+\begin{equation}\label{eq:gamma-seq}
+\gamma_{j+1} := \gamma_j \left(\frac{R_j^+}{R_j^-}\right)^{\alpha_j - 1} \qquad (j = j_0, \dots, J).
+\end{equation}
+Since $\alpha_j < 1$ by~\eqref{eq:alpha-gap}, we have $1 = \gamma_{j_0} > \gamma_{j_0+1} > \cdots > \gamma_{J+1} > 0$, and
+\begin{equation}\label{eq:gamma-ratio}
+\frac{\gamma_{j_0}}{\gamma_{J+1}} = \prod_{j=j_0}^J \left(\frac{R_j^+}{R_j^-}\right)^{1 - \alpha_j} \ge \exp\!\left(\frac{1}{2}\sum_{j=j_0}^J \eta_j \log\!\left(\frac{R_j^+}{R_j^-}\right)\right).
+\end{equation}
+
+Define the smooth macroscopic profile $w_J \in C^\infty(B_{2 R_J^+}(0))$ and smooth effective matrix field $\bar{A}_{\mathrm{eff}} \in C^\infty(B_{2 R_J^+}(0); \Sym(2))$ piece by piece across the nested zones~\eqref{eq:nesting} as follows (writing $r = |y|$, $\theta = \arg y$, and $v_j(r, \theta) := \gamma_j R_j^- (r/R_j^-)^{\alpha_j}\psi_j(\theta)$):
+\begin{itemize}
+\item On $\{r \le R_{j_0}^-\}$: $w_J(y) := \gamma_{j_0} y_1$ and $\bar{A}_{\mathrm{eff}}(y) := \bar{a}_{j_0 - 1} I$.
+\item For each $j \in \{j_0, \dots, J\}$:
+  \begin{itemize}
+  \item On $\{R_j^- \le r \le 2 R_j^-\}$:
+  \[
+  w_J := \bigl(1 - \phi(r/R_j^-)\bigr)\gamma_j y_1 + \phi(r/R_j^-)\, v_j, \qquad \bar{A}_{\mathrm{eff}} := \bar{a}_{j-1} I + \phi(r/R_j^-)\bigl(\bar{A}^{(j)}(\theta) - \bar{a}_{j-1} I\bigr).
+  \]
+  \item On $\{2 R_j^- \le r \le R_j^+/2\}$: $w_J := v_j$ and $\bar{A}_{\mathrm{eff}} := \bar{A}^{(j)}(\theta)$.
+  \item On $\{R_j^+/2 \le r \le R_j^+\}$:
+  \[
+  w_J := \bigl(1 - \phi(2r/R_j^+)\bigr) v_j + \phi(2r/R_j^+)\,\gamma_{j+1} y_1, \qquad \bar{A}_{\mathrm{eff}} := \bar{A}^{(j)}(\theta) + \phi(2r/R_j^+)\bigl(\bar{a}_{j-1} I - \bar{A}^{(j)}(\theta)\bigr).
+  \]
+  \item On $\{R_j^+ \le r \le L_j\}$ (if $j < J$) or $\{R_J^+ \le r \le 2 R_J^+\}$ (if $j = J$): $w_J := \gamma_{j+1} y_1$ and $\bar{A}_{\mathrm{eff}} := \bar{a}_{j-1} I$.
+  \item For $j < J$, on $\{L_j \le r \le 2 L_j\}$: $w_J := \gamma_{j+1} y_1$ and $\bar{A}_{\mathrm{eff}} := \bigl((1-\phi(r/L_j))\bar{a}_{j-1} + \phi(r/L_j)\bar{a}_j\bigr) I$.
+  \item For $j < J$, on $\{2 L_j \le r \le R_{j+1}^-\}$: $w_J := \gamma_{j+1} y_1$ and $\bar{A}_{\mathrm{eff}} := \bar{a}_j I$.
+  \end{itemize}
+\end{itemize}
+
+Next, we write the two-component corrector and stream-function vectors in boldface, to distinguish them from the scalar angular eigenfunctions $\psi_j(\theta)$:
+\begin{align*}
+\boldsymbol{\chi}_j &:= (\chi_j^{(1)}, \chi_j^{(2)}), & \boldsymbol{\psi}_j &:= (\psi_j^{(1)}, \psi_j^{(2)}), \\
+\boldsymbol{\chi}_{j-1}(\cdot;\theta) &:= (\chi_{j-1}^{(1)}(\cdot;\theta), \chi_{j-1}^{(2)}(\cdot;\theta)), & \boldsymbol{\psi}_{j-1}(\cdot;\theta) &:= (\psi_{j-1}^{(1)}(\cdot;\theta), \psi_{j-1}^{(2)}(\cdot;\theta)), \\
+\delta\boldsymbol{\chi}_j &:= (\delta\chi_j^{(1)}, \delta\chi_j^{(2)}), & \delta\boldsymbol{\psi}_j &:= (\delta\psi_j^{(1)}, \delta\psi_j^{(2)}).
+\end{align*}
+We define the glued corrector vector $\mathcal{X} = (\mathcal{X}^{(1)}, \mathcal{X}^{(2)}) \in H^1(B_{2 R_J^+}(0); \R^2)$ and glued stream-function vector $\mathcal{S} = (\mathcal{S}^{(1)}, \mathcal{S}^{(2)}) \in H^1(B_{2 R_J^+}(0); \R^2)$ identically on every zone:
+\begin{itemize}
+\item On $\{r \le R_{j_0}^-\}$: $\mathcal{X} := \boldsymbol{\chi}_{j_0 - 1}$, $\mathcal{S} := \boldsymbol{\psi}_{j_0 - 1}$.
+\item For each $j \in \{j_0, \dots, J\}$:
+  \begin{itemize}
+  \item On $\{R_j^- \le r \le 2 R_j^-\}$: $\mathcal{X} := \boldsymbol{\chi}_{j-1} + \phi(r/R_j^-)(\boldsymbol{\chi}_{j-1}(\cdot;\theta) - \boldsymbol{\chi}_{j-1})$, and similarly for $\mathcal{S}$.
+  \item On $\{2 R_j^- \le r \le R_j^+/2\}$: $\mathcal{X} := \boldsymbol{\chi}_{j-1}(\cdot;\theta)$, $\mathcal{S} := \boldsymbol{\psi}_{j-1}(\cdot;\theta)$.
+  \item On $\{R_j^+/2 \le r \le R_j^+\}$: $\mathcal{X} := \boldsymbol{\chi}_{j-1}(\cdot;\theta) + \phi(2r/R_j^+)(\boldsymbol{\chi}_{j-1} - \boldsymbol{\chi}_{j-1}(\cdot;\theta))$, and similarly for $\mathcal{S}$.
+  \item On $\{R_j^+ \le r \le L_j\}$ (if $j < J$) or $\{R_J^+ \le r \le \frac{3}{2} R_J^+\}$ (if $j = J$): $\mathcal{X} := \boldsymbol{\chi}_{j-1}$, $\mathcal{S} := \boldsymbol{\psi}_{j-1}$.
+  \item For $j < J$, on $\{L_j \le r \le 2 L_j\}$: $\mathcal{X} := \boldsymbol{\chi}_{j-1} + \phi(r/L_j)\delta\boldsymbol{\chi}_j$ and $\mathcal{S} := \boldsymbol{\psi}_{j-1} + \phi(r/L_j)\delta\boldsymbol{\psi}_j$.
+  \item For $j < J$, on $\{2 L_j \le r \le R_{j+1}^-\}$: $\mathcal{X} := \boldsymbol{\chi}_j$, $\mathcal{S} := \boldsymbol{\psi}_j$.
+  \item On $\{\frac{3}{2} R_J^+ \le r \le 2 R_J^+\}$: $\mathcal{X} := \bigl(1 - \phi(4r/R_J^+ - 5)\bigr)\boldsymbol{\chi}_{J-1}$ and $\mathcal{S} := \bigl(1 - \phi(4r/R_J^+ - 5)\bigr)\boldsymbol{\psi}_{J-1}$ (note $4r/R_J^+ - 5$ maps $[\frac{3}{2}R_J^+, \frac{7}{4}R_J^+]$ onto $[1, 2]$, so $\mathcal{X} = \mathcal{S} = 0$ near $\partial B_{2 R_J^+}$).
+  \end{itemize}
+\end{itemize}
+Finally, define the two-scale approximation
+\begin{equation}\label{eq:wtilde-def}
+\tilde{w}_J(y) := w_J(y) + \sum_{k=1}^2 \mathcal{X}^{(k)}(y)\,\partial_k w_J(y) \in H^1(B_{2 R_J^+}(0)).
+\end{equation}
+Notice that $\tilde{w}_J(y) = \gamma_{J+1} y_1$ in a neighborhood of $\partial B_{2 R_J^+}(0)$, and $\tilde{w}_J(y) = \gamma_{j_0}(y_1 + \chi_{j_0 - 1}^{(1)}(y))$ on $B_{R_{j_0}^-}(0)$.
+
+\begin{lemma}[Exact divergence-form residual and summable dyadic bounds]\label{lem:profile}
+There exists a universal constant $C_3 > 0$ such that for all integers $1 \le j_0 \le J$, there is a vector field $F \in L^2(B_{2 R_J^+}(0); \R^2)$ satisfying
+\begin{equation}\label{eq:res-div}
+-\divg\bigl(A \nabla \tilde{w}_J\bigr) = -\divg F \qquad \text{in } \mathcal{D}'(B_{2 R_J^+}(0)),
+\end{equation}
+which admits a finite decomposition $F = \sum_m F_m$ where each $F_m \in L^2(B_{2 R_J^+}(0); \R^2)$ is supported in a dyadic annulus $\mathcal{D}_m = \{\rho_m \le |y| \le 2\rho_m\} \subset \overline{B_{2 R_J^+}(0)} \setminus B_{r_{j_0} L_{j_0}}(0)$ (with $\rho_m \ge r_{j_0} L_{j_0}$) and
+\begin{equation}\label{eq:dyadic-sum}
+\sum_m \left(\fint_{\mathcal{D}_m} |F_m|^2\,dy\right)^{1/2} \le C_3 \gamma_{j_0} \sum_{j=j_0}^J (\eta_j + \varepsilon_j) + C_3 \gamma_{J+1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\Psi(y) := \sum_{k=1}^2 \mathcal{S}^{(k)}(y)\,\partial_k w_J(y) \in H^1(B_{2 R_J^+}(0))$. Since $\divg(\nabla^\perp \Psi) = 0$ in $\mathcal{D}'(B_{2 R_J^+}(0))$, we split
+\[
+\divg(A\nabla\tilde{w}_J) = \divg(\bar{A}_{\mathrm{eff}}\nabla w_J) + \divg F_{\mathrm{osc}}, \qquad F_{\mathrm{osc}} := A\nabla\tilde{w}_J - \bar{A}_{\mathrm{eff}}\nabla w_J - \nabla^\perp \Psi.
+\]
+
+\textbf{Step 1: Localization of $h := \divg(\bar{A}_{\mathrm{eff}}\nabla w_J)$.}
+By construction, $w_J$ and $\bar{A}_{\mathrm{eff}}$ are $C^\infty$ on $B_{2 R_J^+}(0)$, and $h \equiv 0$ everywhere except on the three narrow dyadic shells per scale $j \in \{j_0, \dots, J\}$:
+\[
+\mathcal{S}_j^{(1)} := \{R_j^- \le r \le 2 R_j^-\}, \qquad \mathcal{S}_j^{(2)} := \{R_j^+/2 \le r \le R_j^+\}, \qquad \mathcal{S}_j^{(3)} := \{L_j \le r \le 2 L_j\} \quad (j < J).
+\]
+(Indeed, $w_J$ is linear wherever $\bar{A}_{\mathrm{eff}}$ is constant, and on $\{2 R_j^- \le r \le R_j^+/2\}$ we have $h = \divg(\bar{A}^{(j)}(\theta)\nabla v_j) = 0$ by Lemma~\ref{lem:mode}.) Because $w_J$ is odd under $x_1 \mapsto -x_1$ and $\bar{A}_{\mathrm{eff}}$ is covariant under the reflection $-S = \mathrm{diag}(-1, 1)$ (i.e.\ $\bar{A}_{\mathrm{eff}}(-S y) = (-S)\bar{A}_{\mathrm{eff}}(y)(-S)^T$, by $D_6$-covariance of $\bar{A}^{(j)}$), the smooth function $h$ is odd in $x_1$ and therefore satisfies $\int_{\mathcal{S}} h\,dy = 0$ on every shell $\mathcal{S} = \mathcal{S}_j^{(i)}$.
+
+Let $\Phi_{\mathcal{S}} \in H^1(\mathcal{S})$ be the unique zero-mean weak solution of the Neumann problem $-\Delta \Phi_{\mathcal{S}} = h$ in $\mathcal{S}$ with $\partial_n \Phi_{\mathcal{S}} = 0$ on $\partial\mathcal{S}$. Extending $G_{\mathcal{S}} := -\nabla \Phi_{\mathcal{S}}$ by $0$ outside $\mathcal{S}$, the zero Neumann condition guarantees $\divg G_{\mathcal{S}} = h\mathbf{1}_{\mathcal{S}}$ in $\mathcal{D}'(B_{2 R_J^+}(0))$ with no boundary term. By scaling from the unit annulus $\{1 \le |z| \le 2\}$, there is a universal constant $C_{\mathrm{ann}} > 0$ such that
+\[
+\left(\fint_{\mathcal{S}} |G_{\mathcal{S}}|^2\right)^{1/2} \le C_{\mathrm{ann}}\,\rho_{\mathcal{S}} \left(\fint_{\mathcal{S}} |h|^2\right)^{1/2},
+\]
+where $\rho_{\mathcal{S}}$ is the inner radius of $\mathcal{S}$. We bound $|h|$ on each shell:
+\begin{itemize}
+\item On $\mathcal{S}_j^{(1)} = \{R_j^- \le r \le 2 R_j^-\}$: since $1 - \alpha_j = O(\eta_j)$ and $\|\psi_j - \cos\theta\|_{C^2(S^1)} = O(\eta_j^2)$, we have $|v_j - \gamma_j y_1| \le C\eta_j\gamma_j R_j^-$, $|\nabla(v_j - \gamma_j y_1)| \le C\eta_j\gamma_j$, and $|\nabla^2(v_j - \gamma_j y_1)| \le C\eta_j\gamma_j / R_j^-$. Also $\|\bar{A}_{\mathrm{eff}} - \bar{a}_{j-1}I\|_{L^\infty} + R_j^- \|\nabla \bar{A}_{\mathrm{eff}}\|_{L^\infty} \le C\eta_j$ by~\eqref{eq:hom-C2}. Since $\divg(\bar{a}_{j-1}\nabla(\gamma_j y_1)) = 0$, it follows that $|h| \le C\eta_j \gamma_j / R_j^-$, whence $\|G_{\mathcal{S}_j^{(1)}}\|_{L^2_{\mathrm{av}}} \le C\eta_j \gamma_j$.
+\item On $\mathcal{S}_j^{(2)} = \{R_j^+/2 \le r \le R_j^+\}$: since $\gamma_j R_j^- (R_j^+/R_j^-)^{\alpha_j} = \gamma_{j+1} R_j^+$, the exact same check gives $|v_j - \gamma_{j+1} y_1| \le C\eta_j\gamma_{j+1} R_j^+$ and $|h| \le C\eta_j \gamma_{j+1}/R_j^+$, whence $\|G_{\mathcal{S}_j^{(2)}}\|_{L^2_{\mathrm{av}}} \le C\eta_j \gamma_{j+1} \le C\eta_j \gamma_j$.
+\item On $\mathcal{S}_j^{(3)} = \{L_j \le r \le 2 L_j\}$ ($j < J$): $h = \divg(\bar{A}_{\mathrm{eff}}\gamma_{j+1} e_1) = (\bar{a}_j - \bar{a}_{j-1}) L_j^{-1}\phi'(r/L_j)\gamma_{j+1}\cos\theta$, so $|h| \le C\eta_j \gamma_{j+1}/L_j$ by Lemma~\ref{lem:hom-pert}(5), giving $\|G_{\mathcal{S}_j^{(3)}}\|_{L^2_{\mathrm{av}}} \le C\eta_j \gamma_j$.
+\end{itemize}
+Setting $G := \sum_{j, i} G_{\mathcal{S}_j^{(i)}}$ and $F := G + F_{\mathrm{osc}}$ gives~\eqref{eq:res-div}.
+
+\textbf{Step 2: Pointwise cancellation and dyadic $L^2$ bounds for $F_{\mathrm{osc}}$.}
+Observe first that on all of $\{r \le 2 R_J^+\}$ we have $|\nabla w_J| \le C \gamma_{j_0}$ (in fact, on $\{R_j^- \le r \le R_j^+\}$ we have $|\nabla w_J| \le C \gamma_j \le C \gamma_{j_0}$ and $|\nabla^2 w_J| \le C \gamma_j / r$). We evaluate $F_{\mathrm{osc}}$ on each zone:
+\begin{enumerate}
+\item \emph{Inner core $\{r \le r_{j_0} L_{j_0}\}$:} Here $A \equiv A_{j_0-1}$ (Lemma~\ref{lem:A-props}(4)), $w_J = \gamma_{j_0} y_1$, $\mathcal{X} = \boldsymbol{\chi}_{j_0-1}$, $\mathcal{S} = \boldsymbol{\psi}_{j_0-1}$, and $\bar{A}_{\mathrm{eff}} = \bar{a}_{j_0-1} I$. By~\eqref{eq:stream-def}, $F_{\mathrm{osc}} = \gamma_{j_0}(A_{j_0-1}(e_1 + \nabla\chi_{j_0-1}^{(1)}) - \bar{a}_{j_0-1}e_1 - \nabla^\perp \psi_{j_0-1}^{(1)}) \equiv 0$ identically.
+\item \emph{Outer core collars $\{r_j L_j \le r \le R_j^-\}$ ($j \in \{j_0, \dots, J\}$):} Each is a single dyadic annulus (since $R_j^- = 2 r_j L_j$). Here $w_J = \gamma_j y_1$, $\mathcal{X} = \boldsymbol{\chi}_{j-1}$, $\mathcal{S} = \boldsymbol{\psi}_{j-1}$, $\bar{A}_{\mathrm{eff}} = \bar{a}_{j-1} I$, and $A = A_{j-1} + \eta_j B_j(\cdot/L_j)$, so~\eqref{eq:stream-def} gives
+\[
+F_{\mathrm{osc}} = \gamma_j \eta_j B_j(\cdot/L_j)\bigl(e_1 + \nabla\chi_{j-1}^{(1)}\bigr).
+\]
+By Lemma~\ref{lem:correctors}(1) and Lemma~\ref{lem:ann-avg} (as $r_j L_j / L_{j-1} = \frac{1}{2}\varepsilon_j^{-1} \ge 4$), $\|F_{\mathrm{osc}}\|_{L^2_{\mathrm{av}}} \le C \eta_j \gamma_j$.
+\item \emph{Main Meyers annulus $\{2 R_j^- \le r \le R_j^+/2\} \subset \mathcal{A}_j$:} Here $A = A_{j-1} + \eta_j M(\theta)$, $\bar{A}_{\mathrm{eff}} = \bar{A}^{(j)}(\theta)$, $\mathcal{X} = \boldsymbol{\chi}_{j-1}(\cdot;\theta)$, and $\mathcal{S} = \boldsymbol{\psi}_{j-1}(\cdot;\theta)$. Expanding $\nabla\tilde{w}_J$ and $\nabla^\perp\Psi$ via the product rule and substituting~\eqref{eq:stream-theta} cancels the leading $O(1)$ flux identically, leaving
+\begin{align*}
+F_{\mathrm{osc}} &= \sum_{k=1}^2 A\bigl(\chi_{j-1}^{(k)}(\cdot;\theta)\nabla\partial_k w_J + \partial_\theta\chi_{j-1}^{(k)}(\cdot;\theta)\nabla\theta\,\partial_k w_J\bigr) \\
+&\quad - \sum_{k=1}^2 \Bigl(\psi_{j-1}^{(k)}(\cdot;\theta)\nabla^\perp(\partial_k w_J) + \partial_\theta\psi_{j-1}^{(k)}(\cdot;\theta)(\nabla^\perp\theta)\partial_k w_J\Bigr).
+\end{align*}
+Cover $\{2 R_j^- \le r \le R_j^+/2\}$ by the dyadic annuli $\mathcal{D}_{j, m} = \{2^{m+1} R_j^- \le r \le 2^{m+2} R_j^-\}$ for $m = 0, 1, \dots, M_j$, where $M_j$ is the largest integer with $2^{M_j+1} R_j^- < R_j^+/2$ (so $\mathcal{D}_{j,m} \subset B_{R_j^+}(0) \subset B_{2 R_J^+}(0)$), and assign the summand $F_{\mathrm{osc}}\mathbf{1}_{\mathcal{D}_{j,m} \cap \{2 R_j^- \le r \le R_j^+/2\}}$ to $\mathcal{D}_{j,m}$ (these partition $F_{\mathrm{osc}}$ on $\{2 R_j^- \le r \le R_j^+/2\}$ without spilling into $\mathcal{S}_j^{(2)}$). On $\mathcal{D}_{j,m} \cap \{2 R_j^- \le r \le R_j^+/2\}$, we have $w_J = v_j$, $|\nabla\theta| = |\nabla^\perp\theta| = 1/r \le 1/\rho$, $|\partial_k v_j| \le C\gamma_j$, and $|\nabla\partial_k v_j| \le C\gamma_j/\rho$, where $\rho = 2^{m+1} R_j^- \ge 4 L_{j-1}$. Bounding the integral over $\mathcal{D}_{j,m} \cap \{2 R_j^- \le r \le R_j^+/2\}$ by the integral over all of $\mathcal{D}_{j,m}$ of the $v_j$-expression and applying Lemma~\ref{lem:ann-avg} and Lemma~\ref{lem:correctors}(1) yields
+\[
+\left(\fint_{\mathcal{D}_{j,m}} \bigl|F_{\mathrm{osc}}\mathbf{1}_{\mathcal{D}_{j,m} \cap \{2 R_j^- \le r \le R_j^+/2\}}\bigr|^2\right)^{1/2} \le C \frac{L_{j-1}}{\rho}\gamma_j = C\, 2^{-m-1}\varepsilon_j \gamma_j,
+\]
+whose sum over $m = 0, \dots, M_j$ is a geometric series bounded by $C\varepsilon_j \gamma_j$.
+\item \emph{Blending collars $\mathcal{S}_j^{(1)} = \{R_j^- \le r \le 2 R_j^-\}$ and $\mathcal{S}_j^{(2)} = \{R_j^+/2 \le r \le R_j^+\}$:} On $\mathcal{S}_j^{(1)} \subset \mathcal{A}_j$, set $t(r) := \phi(r/R_j^-)$, $\Delta\boldsymbol{\chi} := \boldsymbol{\chi}_{j-1}(\cdot;\theta) - \boldsymbol{\chi}_{j-1}$, and $\Delta\boldsymbol{\psi} := \boldsymbol{\psi}_{j-1}(\cdot;\theta) - \boldsymbol{\psi}_{j-1}$, so $\mathcal{X} = \boldsymbol{\chi}_{j-1} + t\Delta\boldsymbol{\chi}$, $\mathcal{S} = \boldsymbol{\psi}_{j-1} + t\Delta\boldsymbol{\psi}$, and $\bar{A}_{\mathrm{eff}} = (1-t)\bar{a}_{j-1} I + t\bar{A}^{(j)}(\theta)$. Since $A = A_{j-1} + \eta_j M(\theta)$ on $\mathcal{S}_j^{(1)}$ (by Lemma~\ref{lem:A-props}(4)), canceling the $(1-t)$-weighted $A_{j-1}$ flux via~\eqref{eq:stream-def} and the $t$-weighted $A$ flux via~\eqref{eq:stream-theta} gives the exact identity
+\begin{align*}
+F_{\mathrm{osc}} &= \sum_{k=1}^2 \Bigl[(1-t)(A - A_{j-1})\bigl(e_k + \nabla\chi_{j-1}^{(k)}\bigr)\partial_k w_J + A\mathcal{X}^{(k)}\nabla(\partial_k w_J) - \mathcal{S}^{(k)}\nabla^\perp(\partial_k w_J) \\
+&\qquad\quad + \partial_k w_J\bigl(A\Delta\chi^{(k)}\nabla t - \Delta\psi^{(k)}\nabla^\perp t\bigr) + t\,\partial_k w_J\bigl(A\partial_\theta\chi_{j-1}^{(k)}(\cdot;\theta)\nabla\theta - \partial_\theta\psi_{j-1}^{(k)}(\cdot;\theta)\nabla^\perp\theta\bigr)\Bigr].
+\end{align*}
+Using $\|A - A_{j-1}\|_{L^\infty(\mathcal{S}_j^{(1)})} = \eta_j$, $|\nabla t| \le C/R_j^-$, $|\nabla\theta| \le 1/R_j^-$, $|\partial_k w_J| \le C\gamma_j$, $|\nabla\partial_k w_J| \le C\gamma_j / R_j^-$, Lemma~\ref{lem:correctors}(1) (including~\eqref{eq:corr-theta}--\eqref{eq:corr-theta-diff}), and Lemma~\ref{lem:ann-avg} (as $R_j^-/L_{j-1} = \varepsilon_j^{-1} \ge 4$), we obtain $\|F_{\mathrm{osc}}\|_{L^2_{\mathrm{av}}(\mathcal{S}_j^{(1)})} \le C(\eta_j + \varepsilon_j)\gamma_j$. The same identity with $t(r) = 1 - \phi(2r/R_j^+)$, together with $L_{j-1}/(R_j^+/2) = 16\varepsilon_j^2 \le \varepsilon_j$, yields $\|F_{\mathrm{osc}}\|_{L^2_{\mathrm{av}}(\mathcal{S}_j^{(2)})} \le C(\eta_j + \varepsilon_j)\gamma_j$ on $\mathcal{S}_j^{(2)}$.
+\item \emph{Upper collar $\{R_j^+ \le r \le L_j\}$ ($j < J$):} Since $R_j^+ = L_j/8$, this consists of exactly $3$ dyadic annuli. Here $w_J = \gamma_{j+1} y_1$, $\mathcal{X} = \boldsymbol{\chi}_{j-1}$, $\mathcal{S} = \boldsymbol{\psi}_{j-1}$, $\bar{A}_{\mathrm{eff}} = \bar{a}_{j-1}I$, and $A = A_j = A_{j-1} + \eta_j B_j(\cdot/L_j)$, so by~\eqref{eq:stream-def}, $F_{\mathrm{osc}} = \gamma_{j+1}\eta_j B_j(\cdot/L_j)(e_1 + \nabla\chi_{j-1}^{(1)})$, which has $L^2_{\mathrm{av}}$ norm $\le C\eta_j \gamma_{j+1}$ on each of the $3$ dyadic annuli.
+\item \emph{Incremental-corrector switch $\mathcal{S}_j^{(3)} = \{L_j \le r \le 2 L_j\}$ ($j < J$):} Here $w_J = \gamma_{j+1} y_1$, $A = A_j$, $\mathcal{X}^{(1)} = \chi_{j-1}^{(1)} + \phi(r/L_j)\delta\chi_j^{(1)}$, $\mathcal{S}^{(1)} = \psi_{j-1}^{(1)} + \phi(r/L_j)\delta\psi_j^{(1)}$, and $\bar{A}_{\mathrm{eff}} = \bar{a}_{j-1} I + \phi(r/L_j)(\bar{a}_j - \bar{a}_{j-1})I$. Using~\eqref{eq:stream-def} for both $A_{j-1}$ and $A_j$ yields the exact algebraic cancellation
+\[
+\frac{F_{\mathrm{osc}}}{\gamma_{j+1}} = \bigl(1 - \phi(r/L_j)\bigr)(A_j - A_{j-1})\bigl(e_1 + \nabla\chi_{j-1}^{(1)}\bigr) + A_j\,\delta\chi_j^{(1)}\nabla\bigl(\phi(r/L_j)\bigr) - \delta\psi_j^{(1)}\nabla^\perp\bigl(\phi(r/L_j)\bigr).
+\]
+Covering $\mathcal{S}_j^{(3)}$ by at most $C$ copies of $Y_{L_j}$ (since $\mathcal{S}_j^{(3)} \subset B_{2 L_j}(0)$) and invoking Lemma~\ref{lem:correctors}(2) (specifically~\eqref{eq:corr-inc}) together with $|\nabla(\phi(r/L_j))| \le C L_j^{-1}$, we obtain $\|F_{\mathrm{osc}}\|_{L^2_{\mathrm{av}}(\mathcal{S}_j^{(3)})} \le C \eta_j \gamma_{j+1}$.
+\item \emph{Homogenized buffer $\{2 L_j \le r \le r_{j+1} L_{j+1}\}$ ($j < J$):} Here $A \equiv A_j$ (Lemma~\ref{lem:A-props}(4)), $w_J = \gamma_{j+1} y_1$, $\mathcal{X} = \boldsymbol{\chi}_j$, $\mathcal{S} = \boldsymbol{\psi}_j$, and $\bar{A}_{\mathrm{eff}} = \bar{a}_j I$. By~\eqref{eq:stream-def}, $F_{\mathrm{osc}} \equiv 0$ identically.
+\item \emph{Outermost boundary shell $\{R_J^+ \le r \le 2 R_J^+\}$:} Here $w_J = \gamma_{J+1} y_1$, $A = A_{J-1} + \eta_J B_J(\cdot/L_J)$, $\bar{A}_{\mathrm{eff}} = \bar{a}_{J-1} I$, and $\mathcal{X} = \tilde{\phi}\boldsymbol{\chi}_{J-1}$, $\mathcal{S} = \tilde{\phi}\boldsymbol{\psi}_{J-1}$ with the smooth radial cutoff $\tilde{\phi}(r) := 1 - \phi(4r/R_J^+ - 5)$ (equal to $1$ on $[R_J^+, \frac{3}{2}R_J^+]$ and $0$ on $[\frac{7}{4}R_J^+, 2 R_J^+]$, with $|\nabla\tilde{\phi}| \le C/R_J^+$). Expanding $F_{\mathrm{osc}}$ and using~\eqref{eq:stream-def} for $A_{J-1}$ yields
+\begin{align*}
+\frac{F_{\mathrm{osc}}}{\gamma_{J+1}} &= (1-\tilde{\phi})(A_{J-1} - \bar{a}_{J-1}I)e_1 + (A - A_{J-1})\bigl(e_1 + \tilde{\phi}\nabla\chi_{J-1}^{(1)}\bigr) \\
+&\quad + A\chi_{J-1}^{(1)}\nabla\tilde{\phi} - \psi_{J-1}^{(1)}\nabla^\perp\tilde{\phi}.
+\end{align*}
+By Lemma~\ref{lem:A-props}(1), Lemma~\ref{lem:correctors}(1), and Lemma~\ref{lem:ann-avg} (as $R_J^+ / L_{J-1} > 4$), each term has $L^2_{\mathrm{av}}(\{R_J^+ \le r \le 2 R_J^+\})$ norm bounded by $C(\delta + \eta_J + \varepsilon_J) \le C$, so $\|F_{\mathrm{osc}}\|_{L^2_{\mathrm{av}}(\{R_J^+ \le r \le 2 R_J^+\})} \le C \gamma_{J+1}$.
+\end{enumerate}
+Collecting each $G_{\mathcal{S}_j^{(i)}}$ from Step~1 and each zone-restricted piece of $F_{\mathrm{osc}}$ from Step~2 into the finite sum $F = \sum_m F_m$, and summing their dyadic $L^2_{\mathrm{av}}$ norms across all scales $j = j_0, \dots, J$ (noting $\gamma_{j+1} \le \gamma_j \le \gamma_{j_0}$), yields~\eqref{eq:dyadic-sum}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof-main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We first prove the full theorem in dimension $d = 2$ and then extend to all dimensions $d \ge 3$.
+
+\textbf{Step 1: Contradiction proof of~\eqref{eq:blowup-ratio} in dimension $d = 2$.}
+Let $A \in C^\infty(\R^2; \Sym(2))$ be the matrix field constructed in Section~\ref{sec:construction} (with $k_{\mathrm{init}} \ge 20$ chosen sufficiently large that $\eta_1 = c_0 2^{-k_1}$ satisfies the smallness hypotheses of Lemma~\ref{lem:mode}). Properties~(1)--(3) hold by Lemma~\ref{lem:A-props}.
+
+Suppose for contradiction that the uniform large-scale Lipschitz estimate holds for $A$ with a finite constant $C_* \in [1, \infty)$:
+\begin{equation}\label{eq:contra-hyp}
+\left(\fint_{B_r(0)} |\nabla u|^2\,dy\right)^{1/2} \le C_* \left(\fint_{B_R(0)} |\nabla u|^2\,dy\right)^{1/2}
+\end{equation}
+for all $1 \le r \le R$ and every weak solution $u \in H^1(B_R(0))$ of $-\divg(A\nabla u) = 0$ in $B_R(0)$.
+
+Since $\sum_{j=1}^\infty (\eta_j + \varepsilon_j) < \infty$ by~\eqref{eq:eta-A-def} and~\eqref{eq:eps-decay}, we may fix an integer $j_0 \ge 1$ large enough that
+\begin{equation}\label{eq:j0-choice}
+C_* \cdot 4 C_3 \sum_{j = j_0}^\infty (\eta_j + \varepsilon_j) \le \frac{1}{8},
+\end{equation}
+where $C_3$ is the universal constant from Lemma~\ref{lem:profile}. Next, by~\eqref{eq:gamma-ratio} and~\eqref{eq:div-series},
+\[
+\frac{\gamma_{j_0}}{\gamma_{J+1}} \ge \exp\!\left(\frac{1}{2}\sum_{j=j_0}^J \eta_j \log\!\left(\frac{R_j^+}{R_j^-}\right)\right) = \exp\!\left(\frac{c_0}{2}\sum_{j=j_0}^J 2^{-k_j}\log\!\left(\frac{R_j^+}{R_j^-}\right)\right) \longrightarrow +\infty \qquad (J \to \infty).
+\]
+Hence we may choose $J > j_0$ sufficiently large that
+\begin{equation}\label{eq:J-choice}
+C_* \cdot 4 C_3 \gamma_{J+1} \le \frac{1}{8} \gamma_{j_0} \qquad \text{and} \qquad \frac{\gamma_{j_0}}{\gamma_{J+1}} > 16 C_*.
+\end{equation}
+
+Let $\tilde{w}_J \in H^1(B_{2 R_J^+}(0))$ be the two-scale approximation~\eqref{eq:wtilde-def} constructed for this pair $(j_0, J)$, and let $u_J \in H^1(B_{2 R_J^+}(0))$ be the unique weak solution of the Dirichlet problem
+\begin{equation}\label{eq:uJ-dir}
+-\divg(A\nabla u_J) = 0 \quad \text{in } B_{2 R_J^+}(0), \qquad u_J(y) = \gamma_{J+1} y_1 \quad \text{on } \partial B_{2 R_J^+}(0).
+\end{equation}
+Since $\tilde{w}_J = \gamma_{J+1} y_1$ near $\partial B_{2 R_J^+}(0)$, the error $e_J := u_J - \tilde{w}_J$ belongs to $H_0^1(B_{2 R_J^+}(0))$ and satisfies, by Lemma~\ref{lem:profile},
+\[
+-\divg(A \nabla e_J) = \divg F = \sum_m \divg F_m \qquad \text{in } B_{2 R_J^+}(0),
+\]
+where each $F_m$ is supported in a dyadic annulus $\mathcal{D}_m = \{\rho_m \le |y| \le 2\rho_m\} \subset \overline{B_{2 R_J^+}(0)} \setminus B_{r_{j_0} L_{j_0}}(0)$ with $\rho_m \ge r_{j_0} L_{j_0}$. Let $e^{(m)} \in H_0^1(B_{2 R_J^+}(0))$ be the unique weak solution of
+\[
+-\divg(A \nabla e^{(m)}) = \divg F_m \qquad \text{in } B_{2 R_J^+}(0),
+\]
+so that $e_J = \sum_m e^{(m)}$ by linearity.
+
+For each $m$, testing the equation for $e^{(m)}$ with $e^{(m)}$ and using $\frac{3}{4}I \le A \le \frac{5}{4}I$ yields
+\[
+\int_{B_{\rho_m}(0)} |\nabla e^{(m)}|^2\,dy \le \int_{B_{2 R_J^+}(0)} |\nabla e^{(m)}|^2\,dy \le \frac{16}{9} \int_{\mathcal{D}_m} |F_m|^2\,dy.
+\]
+Since $|\mathcal{D}_m| / |B_{\rho_m}(0)| = 3$, dividing by $|B_{\rho_m}(0)|$ gives
+\[
+\left(\fint_{B_{\rho_m}(0)} |\nabla e^{(m)}|^2\,dy\right)^{1/2} \le \frac{4\sqrt{3}}{3} \left(\fint_{\mathcal{D}_m} |F_m|^2\,dy\right)^{1/2} \le 4 \left(\fint_{\mathcal{D}_m} |F_m|^2\,dy\right)^{1/2}.
+\]
+Crucially, because $\operatorname{supp} F_m \subset \mathcal{D}_m = \{\rho_m \le |y| \le 2\rho_m\}$, the function $e^{(m)}$ satisfies $-\divg(A \nabla e^{(m)}) = 0$ on the entire ball $B_{\rho_m}(0)$. Since $1 \le r_{j_0} L_{j_0} \le \rho_m$, applying the contradiction hypothesis~\eqref{eq:contra-hyp} directly from $B_{\rho_m}(0)$ to $B_{r_{j_0} L_{j_0}}(0)$ gives
+\[
+\left(\fint_{B_{r_{j_0} L_{j_0}}(0)} |\nabla e^{(m)}|^2\,dy\right)^{1/2} \le C_* \left(\fint_{B_{\rho_m}(0)} |\nabla e^{(m)}|^2\,dy\right)^{1/2} \le 4 C_* \left(\fint_{\mathcal{D}_m} |F_m|^2\,dy\right)^{1/2}.
+\]
+Summing over all $m$ by Minkowski's inequality and applying~\eqref{eq:dyadic-sum},~\eqref{eq:j0-choice}, and~\eqref{eq:J-choice} yields
+\begin{equation}\label{eq:eJ-bound}
+\left(\fint_{B_{r_{j_0} L_{j_0}}(0)} |\nabla e_J|^2\,dy\right)^{1/2} \le 4 C_* C_3 \gamma_{j_0}\sum_{j=j_0}^J (\eta_j + \varepsilon_j) + 4 C_* C_3 \gamma_{J+1} \le \frac{1}{4}\gamma_{j_0}.
+\end{equation}
+
+On the other hand, on $B_{r_{j_0} L_{j_0}}(0)$ we have $\tilde{w}_J(y) = \gamma_{j_0}(y_1 + \chi_{j_0 - 1}^{(1)}(y))$. Let $\mathcal{U}$ be the union of all $L_{j_0-1}\Lambda_{\mathrm{hex}}$-translates of the fundamental cell $Y_{L_{j_0-1}}$ completely contained in $B_{r_{j_0} L_{j_0}}(0)$. Since $L_{j_0-1} / (r_{j_0} L_{j_0}) = 2\varepsilon_{j_0} < 2^{-99}$, we have $|\mathcal{U}| \ge \frac{3}{4}|B_{r_{j_0} L_{j_0}}(0)|$. On every complete cell, $\fint_{Y_{L_{j_0-1}}} |e_1 + \nabla\chi_{j_0-1}^{(1)}|^2 = 1 + \fint_{Y_{L_{j_0-1}}} |\nabla\chi_{j_0-1}^{(1)}|^2 \ge 1$ because $\fint_{Y_{L_{j_0-1}}} \nabla\chi_{j_0-1}^{(1)} = 0$. Therefore
+\[
+\fint_{B_{r_{j_0} L_{j_0}}(0)} |\nabla \tilde{w}_J|^2\,dy \ge \gamma_{j_0}^2 \frac{|\mathcal{U}|}{|B_{r_{j_0} L_{j_0}}(0)|} \ge \frac{3}{4}\gamma_{j_0}^2,
+\]
+so $\left(\fint_{B_{r_{j_0} L_{j_0}}(0)} |\nabla \tilde{w}_J|^2\right)^{1/2} \ge \frac{\sqrt{3}}{2}\gamma_{j_0} > \frac{3}{4}\gamma_{j_0}$. Combining this with~\eqref{eq:eJ-bound} via the triangle inequality gives
+\begin{equation}\label{eq:uJ-lower}
+\left(\fint_{B_{r_{j_0} L_{j_0}}(0)} |\nabla u_J|^2\,dy\right)^{1/2} \ge \frac{1}{2}\gamma_{j_0}.
+\end{equation}
+For the outer ball $B_{2 R_J^+}(0)$, because $u_J$ minimizes the Dirichlet energy $\int_{B_{2 R_J^+}(0)} \nabla v \cdot A \nabla v\,dy$ among all $v \in H^1(B_{2 R_J^+}(0))$ with trace $\gamma_{J+1} y_1$ on $\partial B_{2 R_J^+}(0)$, comparing against the linear function $v(y) = \gamma_{J+1} y_1$ yields
+\begin{equation}\label{eq:uJ-upper}
+\left(\fint_{B_{2 R_J^+}(0)} |\nabla u_J|^2\,dy\right)^{1/2} \le \left(\frac{1 + \delta}{1 - \delta}\right)^{1/2} \gamma_{J+1} \le 2\gamma_{J+1}.
+\end{equation}
+Combining~\eqref{eq:contra-hyp},~\eqref{eq:uJ-lower}, and~\eqref{eq:uJ-upper} gives
+\[
+C_* \ge \frac{\left(\fint_{B_{r_{j_0} L_{j_0}}(0)} |\nabla u_J|^2\,dy\right)^{1/2}}{\left(\fint_{B_{2 R_J^+}(0)} |\nabla u_J|^2\,dy\right)^{1/2}} \ge \frac{\gamma_{j_0}}{4 \gamma_{J+1}} > 4 C_*,
+\]
+contradicting~\eqref{eq:J-choice}.
+
+Hence~\eqref{eq:contra-hyp} fails for every $C_* < \infty$. Specifically, for every integer $n \ge 4$, setting $C_* = n$ shows that at least one of the $A$-harmonic functions tested in the argument above, either $u_{J(n)}$ on $B_{2 R_{J(n)}^+}(0)$ or one of the error components $e^{(m)}$ on $B_{\rho_m}(0)$, violates~\eqref{eq:contra-hyp} with constant $n$. Calling this violating $A$-harmonic function $u_n \in H^1(B_{R_n}(0))$ (hence $u_n \in C^\infty(B_{R_n}(0))$ by standard elliptic regularity, as $A \in C^\infty$) with radii $1 \le r_n \le R_n$, we have
+\begin{equation}\label{eq:un-viol}
+\left(\fint_{B_{r_n}(0)} |\nabla u_n|^2\,dy\right)^{1/2} > n \left(\fint_{B_{R_n}(0)} |\nabla u_n|^2\,dy\right)^{1/2}.
+\end{equation}
+In particular, $\fint_{B_{r_n}(0)} |\nabla u_n|^2\,dy > 0$ (so $u_n$ is nonconstant), and the elementary volume comparison in dimension $d = 2$,
+\[
+\left(\fint_{B_{r_n}(0)} |\nabla u_n|^2\,dy\right)^{1/2} \le \left(\frac{|B_{R_n}(0)|}{|B_{r_n}(0)|}\right)^{1/2} \left(\fint_{B_{R_n}(0)} |\nabla u_n|^2\,dy\right)^{1/2} = \frac{R_n}{r_n} \left(\fint_{B_{R_n}(0)} |\nabla u_n|^2\,dy\right)^{1/2},
+\]
+forces $R_n / r_n > n$. Since $r_n \ge 1$, this automatically implies $R_n > n \to \infty$ and $r_n / R_n < 1/n \le 1/4 < 1/2$, proving~\eqref{eq:blowup-ratio}. Setting $\varepsilon_n := R_n^{-1} \to 0^+$ and $v_n(x) := R_n^{-1}\bigl(u_n(R_n x) - \fint_{B_{R_n}(0)} u_n\bigr)$ yields smooth nonconstant solutions of $-\divg(A(x/\varepsilon_n)\nabla v_n) = 0$ on $B_1(0)$ with $\int_{B_1(0)} v_n = 0$. By Poincar\'e's inequality $\|v_n\|_{L^2(B_1(0))} \le C_{\mathrm{P}} \|\nabla v_n\|_{L^2(B_1(0))} = C_{\mathrm{P}}\sqrt{\pi}\left(\fint_{B_1(0)} |\nabla v_n|^2\right)^{1/2}$, we obtain
+\[
+\frac{\|\nabla v_n\|_{L^\infty(B_{1/2}(0))}}{\|v_n\|_{L^2(B_1(0))}} \ge \frac{\left(\fint_{B_{r_n/R_n}(0)} |\nabla v_n|^2\,dx\right)^{1/2}}{C_{\mathrm{P}}\sqrt{\pi}\left(\fint_{B_1(0)} |\nabla v_n|^2\,dx\right)^{1/2}} > \frac{n}{C_{\mathrm{P}}\sqrt{\pi}} \longrightarrow +\infty \qquad \text{as } n \to \infty,
+\]
+establishing~\eqref{eq:interior-blowup} in dimension $d = 2$.
+
+\textbf{Step 2: Extension to all dimensions $d \ge 3$.}
+Let $A^{(2)} \in C^\infty(\R^2; \Sym(2))$ and $\{u_n^{(2)}\}$ on $B_{R_n}^{(2)}(0) \subset \R^2$ be the two-dimensional matrix field and solutions constructed in Step~1 (with $1 \le r_n < R_n$ and $r_n / R_n < 1/n \le 1/4$). For $d \ge 3$, write $y = (y'', y') \in \R^2 \times \R^{d-2}$ and define
+\[
+A(y'', y') := A^{(2)}(y'') \oplus I_{d-2} \in C^\infty(\R^d; \Sym(d)), \qquad u_n(y'', y') := u_n^{(2)}(y'') \qquad (y \in B_{R_n}^d(0)).
+\]
+Clearly $(1-\delta)I \le A \le (1+\delta)I$, $A$ is $C^\infty$ limit-periodic (with periodic approximants $A_J^{(2)} \oplus I_{d-2}$), and $\rho_A(R) = \rho_{A^{(2)}}(R) \le \omega(R)$ for all $R \ge 1$ (taking $z = (z'', 0)$ in~\eqref{eq:rho-def} for the upper bound). Furthermore $-\divg(A\nabla u_n) = -\divg_{y''}(A^{(2)}\nabla_{y''} u_n^{(2)}) = 0$ in $B_{R_n}^d(0)$.
+
+To compare $d$-dimensional and $2$-dimensional ball averages, observe that $B_{r_n}^{(2)}(0) \times B_{r_n}^{(d-2)}(0) \subset B_{\sqrt{2} r_n}^d(0)$ and $B_{R_n}^d(0) \subset B_{R_n}^{(2)}(0) \times B_{R_n}^{(d-2)}(0)$. Setting $\tilde{r}_n := \sqrt{2} r_n$ (so $\tilde{r}_n / R_n < \sqrt{2}/n \le \sqrt{2}/4 < 1/2$) gives
+\[
+\fint_{B_{\tilde{r}_n}^d(0)} |\nabla u_n|^2\,dy \ge c_d \fint_{B_{r_n}^{(2)}(0)} |\nabla u_n^{(2)}|^2\,dy'', \qquad \fint_{B_{R_n}^d(0)} |\nabla u_n|^2\,dy \le C_d \fint_{B_{R_n}^{(2)}(0)} |\nabla u_n^{(2)}|^2\,dy'',
+\]
+for positive dimensional constants $c_d, C_d$. Hence~\eqref{eq:blowup-ratio} holds in $\R^d$ (with $\tilde{r}_n / R_n \to 0$). Finally, the mean-subtracted rescaled solution $v_n(x) := R_n^{-1}\bigl(u_n(R_n x) - \fint_{B_{R_n}^d(0)} u_n\bigr)$ on $B_1^d(0)$ satisfies $\int_{B_1^d} v_n = 0$, so Poincar\'e's inequality $\|v_n\|_{L^2(B_1^d)} \le C_d \|\nabla v_n\|_{L^2(B_1^d)}$ yields
+\[
+\frac{\|\nabla v_n\|_{L^\infty(B_{1/2}^d)}}{\|v_n\|_{L^2(B_1^d)}} \ge \frac{\left(\fint_{B_{\tilde{r}_n/R_n}^d} |\nabla v_n|^2\right)^{1/2}}{C_d' \left(\fint_{B_1^d} |\nabla v_n|^2\right)^{1/2}} \longrightarrow +\infty \qquad \text{as } n \to \infty,
+\]
+establishing~\eqref{eq:interior-blowup} in all dimensions $d \ge 2$.
+\end{proof}
+
+\section{Direct Fixed-Datum Dirichlet Blow-Up: Proofs of Theorem~\ref{thm:dirichlet} and Corollary~\ref{cor:quasiperiodic}}\label{sec:dirichlet-qp}
+
+To establish blow-up directly for the Dirichlet problem~\eqref{eq:fixed-dir} with the fixed linear boundary datum $v_n|_{\partial B_1} = x_1$, we first prove a self-contained single-scale homogenization and maximum-principle barrier estimate on the unit disk $B_1(0) \subset \R^2$.
+
+\begin{proposition}[Single-scale homogenization and maximum-principle barrier]\label{prop:single-scale}
+There exists a universal constant $\eta_{**} \in (0, \eta_*]$ with the following property. Let $L_0 \ge 1$, let $A_0 \in C^\infty(\R^2; \Sym(2))$ be $L_0 \Lambda_{\mathrm{hex}}$-periodic and $D_6$-invariant with $\|A_0 - I\|_{L^\infty(\R^2)} \le \frac{1}{8}$, let $\eta \in (0, \eta_{**}]$, and let $r_0 \in (0, 2^{-100})$. Set $\zeta(t) := \zeta_0(t/r_0)(1 - \zeta_0(8t))$ (so $\zeta \equiv 1$ on $[2 r_0, 1/8]$ and $\operatorname{supp}\zeta \subset [r_0, 1/4]$), and let $\alpha^+ \in (1/2, 1)$ be the positive exponent from Lemma~\ref{lem:mode} for $(A_0, \eta)$ (satisfying $\frac{1}{2}\eta \le 1 - \alpha^+ \le 2\eta$). Define the smooth homogenized matrix field on $\overline{B_1(0)}$ by
+\[
+\bar{A}_{\mathrm{mac}}(x) := \Hom\bigl(A_0 + \eta\,\zeta(|x|/2)\,M(\arg x)\bigr),
+\]
+and let $v^{\mathrm{hom}} \in C^\infty(\overline{B_1(0)})$ be the unique solution of
+\[
+-\divg\bigl(\bar{A}_{\mathrm{mac}}\nabla v^{\mathrm{hom}}\bigr) = 0 \quad \text{in } B_1(0), \qquad v^{\mathrm{hom}}(x) = x_1 \quad \text{on } \partial B_1(0).
+\]
+Then:
+\begin{enumerate}
+\item \emph{(Macroscopic barrier lower bound)}
+\begin{equation}\label{eq:vhom-lower}
+\left(\fint_{B_{32 r_0}(0)} |v^{\mathrm{hom}}(x)|^2\,dx\right)^{1/2} \ge 2^{-9} r_0^{\alpha^+}.
+\end{equation}
+\item \emph{(Explicit two-scale $L^2$ error estimate)} There exists a finite constant $C' = C'(A_0, L_0, \eta, r_0) > 0$ such that for every $R > 4 L_0$, setting $\varepsilon := L_0 / R \in (0, 1/4)$ and letting $v^{\mathrm{per}} \in C^\infty(\overline{B_1(0)})$ be the unique solution of
+\[
+-\divg\Bigl(\bigl(A_0(R x) + \eta\,\zeta(|x|/2)\,M(\arg x)\bigr)\nabla v^{\mathrm{per}}\Bigr) = 0 \quad \text{in } B_1(0), \qquad v^{\mathrm{per}}(x) = x_1 \quad \text{on } \partial B_1(0),
+\]
+we have
+\begin{equation}\label{eq:vper-vhom}
+\|v^{\mathrm{per}} - v^{\mathrm{hom}}\|_{L^2(B_1(0))} \le C'(A_0, L_0, \eta, r_0)\,\varepsilon^{1/2}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $\zeta(|x|/2) \equiv 0$ on $\{|x| \le 2 r_0\} \cup \{1/2 \le |x| \le 1\}$, we have $\bar{A}_{\mathrm{mac}} \equiv \bar{a}_0 I$ near $x = 0$ and on $\{1/2 \le |x| \le 1\}$, while $\bar{A}_{\mathrm{mac}}(x) = \bar{A}(\theta) := \Hom(A_0 + \eta M(\theta))$ on $\{4 r_0 \le |x| \le 1/4\}$. By real-analyticity of $\Hom(A_0 + \cdot)$ on $\{N \in \Sym(2) : \|N\|_{\mathrm{op}} < 1/4\}$, we have $\bar{A}_{\mathrm{mac}} \in C^\infty(\overline{B_1(0)}; \Sym(2))$ with $\frac{3}{4}I \le \bar{A}_{\mathrm{mac}} \le \frac{5}{4}I$, and hence $v^{\mathrm{hom}} \in C^\infty(\overline{B_1(0)})$. Since $A_0$ is $D_6$-invariant, $\bar{A}_{\mathrm{mac}}$ is covariant under the reflection $-S = \mathrm{diag}(-1, 1)$, and the boundary datum $x_1$ is odd in $x_1$. By uniqueness, $v^{\mathrm{hom}}(-x_1, x_2) = -v^{\mathrm{hom}}(x_1, x_2)$, so $v^{\mathrm{hom}} = 0$ on $\{x_1 = 0\}$. By the maximum principle on $B_1^+ := \{x \in B_1(0) : x_1 > 0\}$, we have $v^{\mathrm{hom}} \ge 0$ on $\overline{B_1^+}$.
+
+\textbf{Step 1: Outer polynomial subsolution on $\Omega_{\mathrm{out}} := \{1/8 < |x| < 1,\; x_1 > 0\}$.}
+On $\{1/8 \le |x| \le 1\}$, since $|x|/2 \ge 1/16 > 2 r_0$, we have $\zeta(|x|/2) = 1 - \zeta_0(4|x|)$, which is independent of $r_0$. Set $N(x) := (1 - \zeta_0(4|x|)) M(\arg x) \in C^\infty(\{1/8 \le |x| \le 1\}; \Sym_0(2))$; its $C^2$ norm on $\{1/8 \le |x| \le 1\}$ is a universal constant. For $|\xi| = 1$ and $s \in [0, \eta]$, let $\phi(s, x) \in H^1(Y_{L_0})$ be the zero-mean periodic corrector for $A_0 + s N(x)$ and set $\Psi(s, x) := \xi \cdot \Hom(A_0 + s N(x))\xi$. Differentiating the cell equation $-\divg_z((A_0 + s N(x))(\xi + \nabla_z\phi)) = 0$ up to order $2$ in $x$ yields uniform $L^2_{\mathrm{av}}(Y_{L_0})$ bounds $\|\nabla_z \partial_x^\beta \phi(s, x)\|_{L^2_{\mathrm{av}}(Y_{L_0})} \le C$ for $|\beta| \le 2$, independent of $A_0, L_0, r_0, s$. Since $\Psi(0, x) = \bar{a}_0$ is independent of $x$ and $\partial_s \Psi(s, x) = \fint_{Y_{L_0}} (\xi + \nabla_z\phi)\cdot N(x)(\xi + \nabla_z\phi)$, integrating $\Psi(\eta, x) - \Psi(0, x) = \int_0^\eta \partial_s \Psi(s, x)\,ds$ gives
+\[
+\|\bar{A}_{\mathrm{mac}} - \bar{a}_0 I\|_{C^2(\{1/8 \le |x| \le 1\})} \le C_4 \eta
+\]
+for a universal constant $C_4 > 0$.
+
+Define $\phi_0(x) := (|x|^2 - \frac{1}{64}) x_1$. Direct computation gives $\Delta \phi_0 = 8 x_1$, so
+\[
+-\divg\bigl(\bar{A}_{\mathrm{mac}}\nabla\phi_0\bigr) = -8\bar{a}_0 x_1 + g(x), \qquad g(x) := -\divg\bigl((\bar{A}_{\mathrm{mac}} - \bar{a}_0 I)\nabla\phi_0\bigr).
+\]
+By $-S$-covariance of $\bar{A}_{\mathrm{mac}}$ and oddness of $\phi_0$ in $x_1$, the smooth function $g$ is odd in $x_1$ (hence $g(r, \pm\pi/2) = 0$) and satisfies $\|\nabla g\|_{L^\infty(\{1/8 \le |x| \le 1\})} \le C_5 \eta$ for a universal constant $C_5 > 0$. Integrating $\partial_\theta g(r, s)$ along the circular arc of radius $r \in [1/8, 1]$ from the nearer of $\pm\pi/2$ to $\theta \in [-\pi/2, \pi/2]$ gives
+\[
+|g(r, \theta)| \le r \|\nabla g\|_{L^\infty}\left(\frac{\pi}{2} - |\theta|\right) \le \frac{\pi}{2} C_5 \eta\, r\cos\theta = \frac{\pi}{2} C_5 \eta\, x_1.
+\]
+Choose the universal threshold $\eta_{**} \in (0, \eta_*]$ small enough that $\frac{\pi}{2} C_5 \eta_{**} \le \frac{7}{2} \le 4\bar{a}_0$, so that $-\divg(\bar{A}_{\mathrm{mac}}\nabla\phi_0) \le -4\bar{a}_0 x_1 < 0$ in $\Omega_{\mathrm{out}}$. On $\partial\Omega_{\mathrm{out}}$, we have $\phi_0 = 0 = v^{\mathrm{hom}}$ on $\{x_1 = 0\}$, $\phi_0 = 0 \le v^{\mathrm{hom}}$ on $\{|x| = 1/8,\; x_1 > 0\}$, and $\phi_0 = \frac{63}{64} x_1 < x_1 = v^{\mathrm{hom}}$ on $\{|x| = 1,\; x_1 > 0\}$. By the maximum principle on $\Omega_{\mathrm{out}}$, $v^{\mathrm{hom}} \ge \phi_0$ on $\overline{\Omega_{\mathrm{out}}}$, and in particular
+\[
+v^{\mathrm{hom}}(1/4, \theta) \ge \phi_0(1/4, \theta) = \left(\frac{1}{16} - \frac{1}{64}\right)\frac{1}{4}\cos\theta = \frac{3}{256}\cos\theta \qquad \forall \theta \in [-\pi/2, \pi/2].
+\]
+
+\textbf{Step 2: Inner two-mode barrier on $\Omega_{\mathrm{ann}} := \{4 r_0 < |x| < 1/4,\; x_1 > 0\}$.}
+Let $(\alpha^+, \psi^+)$ and $(-\alpha^-, \psi^-)$ be the twin exact modes of Lemma~\ref{lem:mode} for $(A_0, \eta)$. On $\Omega_{\mathrm{ann}}$, $\bar{A}_{\mathrm{mac}}(x) = \bar{A}(\theta)$, so
+\[
+\underline{w}(r, \theta) := \frac{1}{256}\Bigl(r^{\alpha^+}\psi^+(\theta) - 2(4 r_0)^{\alpha^+ + \alpha^-} r^{-\alpha^-}\psi^-(\theta)\Bigr)
+\]
+satisfies $-\divg(\bar{A}_{\mathrm{mac}}\nabla\underline{w}) = 0$ identically in $\Omega_{\mathrm{ann}}$. Checking $\partial\Omega_{\mathrm{ann}}$ using~\eqref{eq:alpha-gap}:
+\begin{itemize}
+\item On $\{x_1 = 0\}$ ($\theta = \pm\pi/2$): $\underline{w} = 0 = v^{\mathrm{hom}}$.
+\item On $\{r = 4 r_0, x_1 > 0\}$: $\underline{w}(4 r_0, \theta) = \frac{(4 r_0)^{\alpha^+}}{256}(\psi^+(\theta) - 2\psi^-(\theta)) \le \frac{(4 r_0)^{\alpha^+}}{256}(\frac{5}{4} - \frac{3}{2})\cos\theta \le 0 \le v^{\mathrm{hom}}(4 r_0, \theta)$.
+\item On $\{r = 1/4, x_1 > 0\}$: since $\psi^- \ge 0$ and $(1/4)^{\alpha^+} \le 1$, we have $\underline{w}(1/4, \theta) \le \frac{5}{1024}\cos\theta < \frac{3}{256}\cos\theta \le v^{\mathrm{hom}}(1/4, \theta)$.
+\end{itemize}
+By the maximum principle on $\Omega_{\mathrm{ann}}$, $v^{\mathrm{hom}} \ge \underline{w}$ on $\overline{\Omega_{\mathrm{ann}}}$. On the open sector $E := \{16 r_0 < r < 32 r_0,\; |\theta| < \pi/3\} \subset \Omega_{\mathrm{ann}} \cap B_{32 r_0}(0)$, we have $4 r_0 / r < 1/4$ and $\alpha^\pm \ge 1 - 2\eta_{**} \ge 3/4$, so $2(4 r_0/r)^{\alpha^+ + \alpha^-} < 2(1/4)^{3/2} = 1/4$, $r^{\alpha^+} > 16^{3/4} r_0^{\alpha^+} = 8 r_0^{\alpha^+}$, and $\cos\theta > 1/2$. Hence on $E$,
+\[
+v^{\mathrm{hom}}(r, \theta) \ge \underline{w}(r, \theta) \ge \frac{r^{\alpha^+}}{256}\left(\frac{3}{4} - \frac{1}{4}\cdot\frac{5}{4}\right)\cos\theta = \frac{7}{4096} r^{\alpha^+}\cos\theta \ge \frac{7}{1024} r_0^{\alpha^+} > 2^{-8} r_0^{\alpha^+}.
+\]
+Since $|E| = \frac{1}{3}\cdot\frac{3}{4}|B_{32 r_0}(0)| = \frac{1}{4}|B_{32 r_0}(0)|$, integrating over $E \subset B_{32 r_0}(0)$ yields~\eqref{eq:vhom-lower}.
+
+\textbf{Step 3: Explicit two-scale error estimate ($H^1$ for the corrected approximation, $L^2$ for $v^{\mathrm{per}} - v^{\mathrm{hom}}$).}
+Let $Y_1 := \R^2 / \Lambda_{\mathrm{hex}}$ and define $\widehat{A}(z; x) := A_0(L_0 z) + \eta\zeta(|x|/2) M(\arg x)$ in $C^\infty(Y_1 \times \overline{B_1(0)}; \Sym(2))$, so that $A_\varepsilon(x) := A_0(R x) + \eta\zeta(|x|/2)M(\arg x) = \widehat{A}(x/\varepsilon; x)$ with $\varepsilon = L_0 / R$. For each $x \in \overline{B_1(0)}$ and $k \in \{1, 2\}$, let $\hat{\chi}^{(k)}(\cdot; x), \hat{\psi}^{(k)}(\cdot; x) \in C^\infty(Y_1)$ be the unique zero-mean $Y_1$-periodic corrector and stream function satisfying
+\[
+\widehat{A}(z; x)\bigl(e_k + \nabla_z\hat{\chi}^{(k)}(z; x)\bigr) - \bar{A}_{\mathrm{mac}}(x)e_k = \nabla_z^\perp \hat{\psi}^{(k)}(z; x) \qquad \text{on } Y_1.
+\]
+By smooth elliptic regularity on the compact torus $Y_1$, both $\hat{\chi}^{(k)}$ and $\hat{\psi}^{(k)}$ belong to $C^\infty(Y_1 \times \overline{B_1(0)})$, and $v^{\mathrm{hom}} \in C^\infty(\overline{B_1(0)})$; all their $C^2$ norms are bounded by a finite constant $K = K(A_0, L_0, \eta, r_0)$ independent of $\varepsilon$.
+
+Pick a radial boundary cutoff $\eta_\varepsilon \in C^\infty_c(B_1(0))$ with $0 \le \eta_\varepsilon \le 1$, $\eta_\varepsilon \equiv 1$ on $B_{1-\varepsilon}(0)$, and $|\nabla\eta_\varepsilon| \le 2/\varepsilon$. Define
+\begin{align*}
+\tilde{v}_\varepsilon(x) &:= v^{\mathrm{hom}}(x) + \varepsilon\eta_\varepsilon(x)\sum_{k=1}^2 \hat{\chi}^{(k)}(x/\varepsilon; x)\,\partial_k v^{\mathrm{hom}}(x), \\
+\Psi_\varepsilon(x) &:= \varepsilon\eta_\varepsilon(x)\sum_{k=1}^2 \hat{\psi}^{(k)}(x/\varepsilon; x)\,\partial_k v^{\mathrm{hom}}(x).
+\end{align*}
+Then $v^{\mathrm{per}} - \tilde{v}_\varepsilon \in H_0^1(B_1(0))$ and $-\divg(A_\varepsilon\nabla(v^{\mathrm{per}} - \tilde{v}_\varepsilon)) = \divg \mathcal{R}_\varepsilon$ in $B_1(0)$, where $\mathcal{R}_\varepsilon := A_\varepsilon\nabla\tilde{v}_\varepsilon - \bar{A}_{\mathrm{mac}}\nabla v^{\mathrm{hom}} - \nabla^\perp\Psi_\varepsilon$. Expanding by the product rule and canceling the $\eta_\varepsilon$-weighted leading flux via the cell stream-function identity leaves
+\begin{align*}
+\mathcal{R}_\varepsilon &= (1 - \eta_\varepsilon)(A_\varepsilon - \bar{A}_{\mathrm{mac}})\nabla v^{\mathrm{hom}} \\
+&\quad + \varepsilon\sum_{k=1}^2 \Bigl(A_\varepsilon\bigl(\hat{\chi}^{(k)}\nabla(\eta_\varepsilon\partial_k v^{\mathrm{hom}}) + \eta_\varepsilon(\nabla_x\hat{\chi}^{(k)})\partial_k v^{\mathrm{hom}}\bigr) \\
+&\qquad\qquad\quad - \hat{\psi}^{(k)}\nabla^\perp(\eta_\varepsilon\partial_k v^{\mathrm{hom}}) - \eta_\varepsilon(\nabla_x^\perp\hat{\psi}^{(k)})\partial_k v^{\mathrm{hom}}\Bigr).
+\end{align*}
+On $B_{1-\varepsilon}(0)$ we have $1 - \eta_\varepsilon = 0$ and $\nabla\eta_\varepsilon = 0$, so $|\mathcal{R}_\varepsilon| \le C(A_0, L_0, \eta, r_0)\,\varepsilon$; on $B_1(0) \setminus B_{1-\varepsilon}(0)$ (of area $\le 2\pi\varepsilon$), $|\varepsilon\nabla\eta_\varepsilon| \le 2$ gives $|\mathcal{R}_\varepsilon| \le C(A_0, L_0, \eta, r_0)$. Thus $\|\mathcal{R}_\varepsilon\|_{L^2(B_1(0))} \le C(A_0, L_0, \eta, r_0)\,\varepsilon^{1/2}$. Testing the error equation with $v^{\mathrm{per}} - \tilde{v}_\varepsilon \in H_0^1(B_1(0))$ (using $A_\varepsilon \ge \frac{3}{4}I$) gives $\|\nabla(v^{\mathrm{per}} - \tilde{v}_\varepsilon)\|_{L^2(B_1(0))} \le \frac{4}{3}\|\mathcal{R}_\varepsilon\|_{L^2(B_1(0))}$. Applying Poincar\'e's inequality on $H_0^1(B_1(0))$ together with $\|\tilde{v}_\varepsilon - v^{\mathrm{hom}}\|_{L^2(B_1(0))} \le C(A_0, L_0, \eta, r_0)\,\varepsilon$ yields~\eqref{eq:vper-vhom}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dirichlet}]
+Fix $k_0 \ge 20$ large enough that $\eta_1 := c_0 2^{-k_0}$ ($c_0 := \min(\frac{1}{4}, \frac{\delta}{4})$) satisfies $\eta_1 \le \eta_{**}$ from Proposition~\ref{prop:single-scale}, and fix in advance, for every $j \ge 1$,
+\begin{equation}\label{eq:dir-params}
+\eta_j := c_0 2^{-(k_0 + j - 1)}, \qquad r_j := \exp\bigl(-j\, 2^{k_0 + j}\bigr) \in (0, 2^{-100}).
+\end{equation}
+Let $B_j \in C^\infty(\R^2; \Sym(2))$ be the $\Lambda_{\mathrm{hex}}$-periodic $D_6$-invariant matrix field defined by~\eqref{eq:Bj-def} with parameter $r_j$. Note that on $B_{1/2}(0)$ every nonzero $v \in \Lambda_{\mathrm{hex}} \setminus \{0\}$ satisfies $|z - v| \ge 1/2 > 1/4$, so $B_j(z) = \zeta_j(|z|)M(\arg z)$ for all $|z| \le 1/2$.
+
+We construct integers $1 = L_0 < L_1 < L_2 < \cdots$ with $L_{j-1} \mid L_j$ inductively. At step $j \ge 1$, the previous periods $L_1, \dots, L_{j-1}$ and hence the $L_{j-1}\Lambda_{\mathrm{hex}}$-periodic $D_6$-invariant matrix field $A_{j-1}(y) := I + \sum_{i=1}^{j-1} \eta_i B_i(y/L_i)$ ($A_0 \equiv I$) are already fixed, along with $\eta_j, r_j$ and the constant $C_j' := C'(A_{j-1}, L_{j-1}, \eta_j, r_j)$ of Proposition~\ref{prop:single-scale}. Choose an integer multiple $L_j = m_j L_{j-1}$ ($m_j \in \N$) large enough that $r_j L_j > \max(2 L_{j-1}, 2^j)$ and, setting $R_j := L_j / 2$ and $\tilde{\varepsilon}_j := L_{j-1}/R_j = 2 L_{j-1}/L_j \in (0, 1/4)$,
+\[
+C_j' \tilde{\varepsilon}_j^{1/2} \le 2^{-10} |B_{32 r_j}(0)|^{1/2} r_j^2.
+\]
+Define $A^{(2)}(y) := I + \sum_{j=1}^\infty \eta_j B_j(y/L_j)$. Since $\sum_{j=1}^\infty \eta_j < \delta/8$ and $r_j L_j > 2^j$ grows exponentially, $\|A^{(2)} - A_J\|_{C^m(\R^2)} \to 0$ as $J \to \infty$ for every $m \ge 0$, so $A^{(2)} \in C^\infty(\R^2; \Sym(2))$ is $C^\infty$ limit-periodic, $D_6$-invariant, and satisfies $(1-\delta)I \le A^{(2)} \le (1+\delta)I$.
+
+Fix any $j \ge 1$. For every $l \ge j + 1$, we have $R_j = L_j/2 < r_{j+1} L_{j+1} \le r_l L_l$, so $B_l(y/L_l) \equiv 0$ on $B_{R_j}(0)$. Thus, for all $x \in B_1(0)$,
+\[
+A^{(2)}(R_j x) = A_{j-1}(R_j x) + \eta_j B_j(x/2) = A_{j-1}(R_j x) + \eta_j \zeta_j(|x|/2) M(\arg x).
+\]
+Consequently, the unique smooth solution $v_j \in C^\infty(\overline{B_1(0)})$ of~\eqref{eq:fixed-dir} with $\varepsilon = R_j^{-1}$ coincides identically with $v^{\mathrm{per}}$ in Proposition~\ref{prop:single-scale} (for $A_0 = A_{j-1}$, $L_0 = L_{j-1}$, $\eta = \eta_j$, $r_0 = r_j$). Because $r_j^2 < r_j^{\alpha_j^+}$, Proposition~\ref{prop:single-scale} yields
+\[
+\left(\fint_{B_{32 r_j}(0)} |v_j - v_j^{\mathrm{hom}}|^2\,dx\right)^{1/2} \le |B_{32 r_j}(0)|^{-1/2}\|v_j - v_j^{\mathrm{hom}}\|_{L^2(B_1(0))} \le 2^{-10} r_j^{\alpha_j^+},
+\]
+and subtracting from~\eqref{eq:vhom-lower} gives $\left(\fint_{B_{32 r_j}(0)} |v_j|^2\,dx\right)^{1/2} \ge 2^{-10} r_j^{\alpha_j^+}$. Since $A^{(2)}$ is $-S$-invariant and $v_j|_{\partial B_1} = x_1$ is odd in $x_1$, $v_j$ is odd in $x_1$ and therefore has zero mean on $B_{32 r_j}(0)$. By the rescaled Poincar\'e inequality on $B_{32 r_j}(0)$ and~\eqref{eq:alpha-gap} ($1 - \alpha_j^+ \ge \frac{1}{2}\eta_j$),
+\begin{equation}\label{eq:dir-grad-lower}
+\left(\fint_{B_{32 r_j}(0)} |\nabla v_j|^2\,dx\right)^{1/2} \ge \frac{c_{\mathrm{P}}}{32 r_j}\left(\fint_{B_{32 r_j}(0)} |v_j|^2\,dx\right)^{1/2} \ge \frac{c_{\mathrm{P}}}{2^{15}} r_j^{\alpha_j^+ - 1} \ge \frac{c_{\mathrm{P}}}{2^{15}} \exp(c_0 j) \longrightarrow +\infty.
+\end{equation}
+On the other hand, the maximum principle gives $\|v_j\|_{L^\infty(B_1(0))} \le 1$, and comparing the Dirichlet energy of $v_j$ against $x_1$ gives $\left(\fint_{B_1(0)} |\nabla v_j|^2\,dx\right)^{1/2} \le (\frac{1+\delta}{1-\delta})^{1/2} \le 2$, i.e.\ $\|\nabla v_j\|_{L^2(B_1(0))} \le 2\sqrt{\pi}$. Since $32 r_j < 1/2$,~\eqref{eq:dir-grad-lower} directly proves~\eqref{eq:dir-blowup}. Setting $u_j^{(2)}(y) := R_j v_j(y/R_j)$ on $B_{R_j}(0)$ with inner radius $32 r_j R_j = 16 r_j L_j > 16 \cdot 2^j \ge 1$ yields~\eqref{eq:blowup-ratio}--\eqref{eq:interior-blowup} in $d = 2$, and extending to $d \ge 3$ by $A(y'', y') := A^{(2)}(y'') \oplus I_{d-2}$ and $u_j(y'', y') := u_j^{(2)}(y'')$ exactly as in Step~2 of Section~\ref{sec:proof-main} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:quasiperiodic}]
+Keep the parameters $\eta_j, r_j$ from~\eqref{eq:dir-params} and the $\Lambda_{\mathrm{hex}}$-periodic fields $B_j$ from the proof of Theorem~\ref{thm:dirichlet}; note $\|\nabla B_j\|_{L^\infty(\R^2)} \le C_0 r_j^{-1}$ for a universal constant $C_0 > 0$.
+
+We define a strictly increasing sequence of positive integers $1 = q_1 < q_2 < q_3 < \cdots$ with $q_j \mid q_{j+1}$ inductively as follows. Set $q_1 := 1$. Having fixed $q_1, \dots, q_j$ (and hence $p_j := q_j \sum_{m=1}^{j-1} q_{m+1}^{-1} \in \Z$, $\alpha_{j-1} := p_j / q_j$, and the $q_j \Lambda_{\mathrm{hex}}$-periodic $D_6$-invariant matrix field
+\[
+A_{j-1}^{\mathrm{per}}(y) := I + \sum_{i=1}^{j-1} \eta_i B_i\bigl((q_i \alpha_{j-1} - p_i) y\bigr),
+\]
+where $q_i \alpha_{j-1} - p_i = N_{i,j}/q_j$ with $N_{i,j} := q_i \sum_{m=i}^{j-1} q_j / q_{m+1} \in \N$, and $A_0^{\mathrm{per}} \equiv I$), the constant $C_j' := C'(A_{j-1}^{\mathrm{per}}, q_j, \eta_j, r_j)$ of Proposition~\ref{prop:single-scale} is already determined. Choose an integer multiple $q_{j+1} = m_{j+1} q_j$ ($m_{j+1} \in \N$, $m_{j+1} \ge 4$) large enough that all of the following inequalities hold:
+\begin{align}
+\frac{q_j^2}{q_{j+1}} &\le 2^{-j} r_j, \label{eq:qp-c1}\\
+C_j'\left(\frac{8 q_j^2}{3 q_{j+1}}\right)^{1/2} &\le 2^{-11} |B_{32 r_j}(0)|^{1/2} r_j^2, \label{eq:qp-c2}\\
+\sum_{i=1}^{j} \frac{C_0}{r_i}\frac{q_i}{q_{j+1}} &\le \frac{1}{10}\cdot 2^{-11} |B_{32 r_{j+1}}(0)|^{1/2} r_{j+1}^2, \label{eq:qp-c3}\\
+\text{and (for } j \ge 2\text{)} \qquad \frac{2 q_j}{q_{j-1}} &< r_j \frac{q_{j+1}}{q_j} \qquad \text{and} \qquad q_{j+1} > 2 q_j^{j+1}. \label{eq:qp-c4}
+\end{align}
+The choice is possible, because for given $q_1, \dots, q_j$ and the fixed sequence $\{\eta_m, r_m\}$, every condition~\eqref{eq:qp-c1}--\eqref{eq:qp-c4} merely requires $q_{j+1}$ to be sufficiently large.
+
+Now define
+\[
+\alpha := \sum_{m=1}^\infty \frac{1}{q_{m+1}} \in (0, 1) \setminus \Q, \qquad \widetilde{L}_j := (q_j \alpha - p_j)^{-1} = \left(\sum_{m=j}^\infty \frac{q_j}{q_{m+1}}\right)^{-1}.
+\]
+Note that $\alpha$ is indeed an irrational Liouville number: if $q \in \N$ satisfied $q\alpha \in \Z$, then $q q_j \alpha - q p_j \in \Z$ would lie in $(0, \frac{4}{3} q q_j / q_{j+1}) \subset (0, 1)$ for all sufficiently large $j$ (as $q_j / q_{j+1} \le 2^{-j}$ by~\eqref{eq:qp-c1}), a contradiction; moreover, for every $j \ge 2$, we have $p_j/q_j \in (0, 1)$ (so reducing $p_j/q_j$ to lowest terms $p_j'/q_j'$ gives $2 \le q_j' \le q_j$), and~\eqref{eq:qp-c4} yields
+\[
+0 < \left|\alpha - \frac{p_j'}{q_j'}\right| = \alpha - \frac{p_j}{q_j} = \sum_{m=j}^\infty \frac{1}{q_{m+1}} < \frac{4}{3 q_{j+1}} < \frac{1}{q_j^{j+1}} \le \frac{1}{(q_j')^{j+1}}.
+\]
+Since $q_{m+2} \ge 4 q_{m+1}$ for all $m$, we have
+\begin{equation}\label{eq:Ltilde-bounds}
+\frac{3}{4}\frac{q_{j+1}}{q_j} < \widetilde{L}_j < \frac{q_{j+1}}{q_j} \qquad \forall j \ge 1.
+\end{equation}
+
+Define $\widetilde{A} : \T^2_{\mathrm{hex}} \times \T^2_{\mathrm{hex}} \to \Sym(2)$ by
+\[
+\widetilde{A}(z_1, z_2) := I + \sum_{j=1}^\infty \eta_j B_j(q_j z_2 - p_j z_1).
+\]
+Because $p_j, q_j \in \Z$, each summand is $C^\infty$ on $\T^2_{\mathrm{hex}} \times \T^2_{\mathrm{hex}}$, and uniform convergence ($\|B_j\|_{L^\infty} \le 1$, $\sum \eta_j < \delta/8$) gives $\widetilde{A} \in C^0(\T^2_{\mathrm{hex}} \times \T^2_{\mathrm{hex}}; \Sym(2))$ with $(1-\delta)I \le \widetilde{A} \le (1+\delta)I$. Along $(z_1, z_2) = (y, \alpha y)$, the quasiperiodic slice is
+\[
+A^{(2)}(y) := \widetilde{A}(y, \alpha y) = I + \sum_{j=1}^\infty \eta_j B_j(y / \widetilde{L}_j).
+\]
+Notice that by~\eqref{eq:qp-c1} and~\eqref{eq:Ltilde-bounds}, $r_j \widetilde{L}_j > \frac{3}{4} r_j q_{j+1}/q_j \ge \frac{3}{4} 2^j q_j$, so $\|\nabla_y^m(B_j(\cdot/\widetilde{L}_j))\|_{L^\infty(\R^2)} \le C_m (r_j \widetilde{L}_j)^{-m}$ decays exponentially in $j$ for every $m \ge 1$; hence $A^{(2)}$ is in fact $C^\infty(\R^2; \Sym(2))$ on physical space even though its torus lift $\widetilde{A}$ is merely $C^0$.
+
+Fix any $j \ge 2$ and set $R_j := \widetilde{L}_j / 2$. Combining~\eqref{eq:qp-c4} and~\eqref{eq:Ltilde-bounds} shows that for every $l \ge 2$,
+\[
+r_{l-1}\widetilde{L}_{l-1} < \widetilde{L}_{l-1} < \frac{q_l}{q_{l-1}} < \frac{1}{2} r_l \frac{q_{l+1}}{q_l} < \frac{2}{3} r_l \widetilde{L}_l < r_l \widetilde{L}_l,
+\]
+so $R_j < \widetilde{L}_j < r_{j+1}\widetilde{L}_{j+1} \le r_l \widetilde{L}_l$ for all $l \ge j + 1$. Hence every higher term $l \ge j+1$ vanishes identically on $B_{R_j}(0)$, and on $B_1(0)$ we have
+\[
+A^{(2)}(R_j x) = A_{j-1}(R_j x) + \eta_j \zeta_j(|x|/2) M(\arg x), \qquad A_{j-1}(y) := I + \sum_{i=1}^{j-1} \eta_i B_i\bigl((q_i \alpha - p_i)y\bigr).
+\]
+For every $y \in B_{R_j}(0)$ (so $|y| \le \frac{1}{2}\widetilde{L}_j < \frac{q_{j+1}}{2 q_j}$), using $|\alpha - \alpha_{j-1}| < \frac{4}{3 q_{j+1}}$ and~\eqref{eq:qp-c3} (at index $j - 1$) yields
+\begin{equation}\label{eq:qp-trunc}
+\|A_{j-1} - A_{j-1}^{\mathrm{per}}\|_{L^\infty(B_{R_j}(0))} \le \sum_{i=1}^{j-1} \eta_i \frac{C_0}{r_i} q_i \cdot \frac{4}{3 q_{j+1}}\cdot \frac{q_{j+1}}{2 q_j} \le \sum_{i=1}^{j-1} \frac{C_0}{r_i}\frac{q_i}{q_j} \le \frac{1}{10}\cdot 2^{-11} |B_{32 r_j}(0)|^{1/2} r_j^2.
+\end{equation}
+Let $v_j \in H^1(B_1(0))$ solve~\eqref{eq:fixed-dir} for $A^{(2)}$ with $\varepsilon = R_j^{-1}$, and let $v_j^{\mathrm{per}} \in C^\infty(\overline{B_1(0)})$ be the corresponding solution for $A_{j-1}^{\mathrm{per}}(R_j x) + \eta_j\zeta_j(|x|/2)M(\arg x)$ from Proposition~\ref{prop:single-scale}. Since $\tilde{\varepsilon}_j := q_j / R_j < \frac{8}{3} q_j^2 / q_{j+1} < 1/4$ by~\eqref{eq:qp-c1} and~\eqref{eq:Ltilde-bounds}, Proposition~\ref{prop:single-scale} and~\eqref{eq:qp-c2} give
+\[
+\|v_j^{\mathrm{per}} - v_j^{\mathrm{hom}}\|_{L^2(B_1(0))} \le C_j' \tilde{\varepsilon}_j^{1/2} \le 2^{-11} |B_{32 r_j}(0)|^{1/2} r_j^2.
+\]
+Meanwhile, $v_j - v_j^{\mathrm{per}} \in H_0^1(B_1(0))$ solves
+\[
+-\divg\bigl(A^{(2)}(R_j x)\nabla(v_j - v_j^{\mathrm{per}})\bigr) = \divg\Bigl(\bigl(A_{j-1}(R_j x) - A_{j-1}^{\mathrm{per}}(R_j x)\bigr)\nabla v_j^{\mathrm{per}}\Bigr) \qquad \text{in } B_1(0).
+\]
+Testing against $v_j - v_j^{\mathrm{per}}$, using $A^{(2)} \ge \frac{3}{4}I$, $\|\nabla v_j^{\mathrm{per}}\|_{L^2(B_1(0))} \le 2\sqrt{\pi}$, and Poincar\'e's inequality $\|u\|_{L^2(B_1(0))} \le 2\|\nabla u\|_{L^2(B_1(0))}$ on $H_0^1(B_1(0))$, we obtain from~\eqref{eq:qp-trunc} that
+\begin{align*}
+\|v_j - v_j^{\mathrm{per}}\|_{L^2(B_1(0))} &\le \frac{16\sqrt{\pi}}{3}\|A_{j-1} - A_{j-1}^{\mathrm{per}}\|_{L^\infty(B_{R_j}(0))} \\
+&\le 10\|A_{j-1} - A_{j-1}^{\mathrm{per}}\|_{L^\infty(B_{R_j}(0))} \le 2^{-11} |B_{32 r_j}(0)|^{1/2} r_j^2.
+\end{align*}
+Combining the two $L^2$ bounds (with $r_j^2 < r_j^{\alpha_j^+}$) gives
+\[
+\left(\fint_{B_{32 r_j}(0)} |v_j - v_j^{\mathrm{hom}}|^2\,dx\right)^{1/2} \le |B_{32 r_j}(0)|^{-1/2}\|v_j - v_j^{\mathrm{hom}}\|_{L^2(B_1(0))} \le 2^{-10} r_j^{\alpha_j^+},
+\]
+and hence $\left(\fint_{B_{32 r_j}(0)} |v_j|^2\,dx\right)^{1/2} \ge 2^{-10} r_j^{\alpha_j^+}$ by~\eqref{eq:vhom-lower}. Because $A^{(2)}$ is $-S$-invariant, $v_j$ is odd in $x_1$ and has zero mean on $B_{32 r_j}(0)$, so Poincar\'e on $B_{32 r_j}(0)$ yields~\eqref{eq:dir-grad-lower} verbatim. Together with $\|v_j\|_{L^\infty(B_1(0))} \le 1$ and $\|\nabla v_j\|_{L^2(B_1(0))} \le 2\sqrt{\pi}$, this proves~\eqref{eq:dir-blowup} (essential supremum) in $d = 2$. Finally, $32 r_j R_j = 16 r_j \widetilde{L}_j > 12 r_j q_{j+1}/q_j \ge 12 \cdot 2^j \ge 1$ by~\eqref{eq:qp-c1} and~\eqref{eq:Ltilde-bounds}, so $u_j^{(2)}(y) := R_j v_j(y/R_j)$ establishes~\eqref{eq:blowup-ratio}--\eqref{eq:interior-blowup} in $d = 2$ and, via $A(y'', y') = A^{(2)}(y'') \oplus I_{d-2}$, in all dimensions $d \ge 2$.
+\end{proof}
+
+\begin{remark}[The torus lift is not H\"older continuous]\label{rem:not-holder}
+The lift $\widetilde{A}$ constructed above belongs to $C^{0,\beta}(\T^2_{\mathrm{hex}} \times \T^2_{\mathrm{hex}})$ for no $\beta \in (0, 1]$. Fix $j \ge 1$ and define the average
+\[
+P_j \widetilde{A}(z_1, z_2) := \fint_{\T^2_{\mathrm{hex}}} \widetilde{A}(z_1 + q_j t, z_2 + p_j t)\,dt.
+\]
+For $i \ne j$ the integer $q_i p_j - p_i q_j$ is nonzero, since the numbers $p_i/q_i$ are strictly increasing in $i$. Multiplication by a nonzero integer preserves Haar measure on $\T^2_{\mathrm{hex}}$, and $\fint_{\T^2_{\mathrm{hex}}} B_i = 0$ by angular integration of $M$, so the $i$-th summand averages to $0$. Hence $P_j \widetilde{A}(z_1, z_2) = I + \eta_j B_j(q_j z_2 - p_j z_1)$. Comparing the values at $(0, 0)$ and $(0, 2 r_j e_1/q_j)$ gives
+\[
+[\widetilde{A}]_{C^{0,\beta}} \ge [P_j \widetilde{A}]_{C^{0,\beta}} \ge \eta_j \left(\frac{q_j}{2 r_j}\right)^{\beta} \longrightarrow +\infty \qquad (j \to \infty).
+\]
+\end{remark}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+
+
+\begin{thebibliography}{10}
+
+\bibitem{ArmstrongGloriaKuusi2016}
+S. N. Armstrong, A. Gloria, and T. Kuusi, \emph{Bounded correctors in almost periodic homogenization}, Arch. Ration. Mech. Anal. \textbf{222} (2016), no.~1, 393--426.
+
+\bibitem{ArmstrongShen2016}
+S. N. Armstrong and Z. Shen, \emph{Lipschitz estimates in almost-periodic homogenization}, Comm. Pure Appl. Math. \textbf{69} (2016), no.~10, 1882--1923; theorem numbers as in \href{https://arxiv.org/abs/1409.2094}{arXiv:1409.2094v2}.
+
+\bibitem{AvellanedaLin1987}
+M. Avellaneda and F.-H. Lin, \emph{Compactness methods in the theory of homogenization}, Comm. Pure Appl. Math. \textbf{40} (1987), no.~6, 803--847.
+
+\bibitem{JikovKozlovOleinik1994}
+V. V. Jikov, S. M. Kozlov, and O. A. Oleinik, \emph{Homogenization of differential operators and integral functionals}, Springer-Verlag, Berlin, 1994.
+
+\bibitem{KenigLinShen2013}
+C. E. Kenig, F. Lin, and Z. Shen, \emph{Homogenization of elliptic systems with Neumann boundary conditions}, J. Amer. Math. Soc. \textbf{26} (2013), no.~4, 901--937.
+
+\bibitem{Kozlov1978}
+S. M. Kozlov, \emph{Averaging of differential operators with almost periodic rapidly oscillating coefficients}, Mat. Sb. (N.S.) \textbf{107(149)} (1978), no.~2(10), 199--217; English transl., Math. USSR-Sb. \textbf{35} (1979), no.~4, 481--498.
+
+\bibitem{Meyers1963}
+N. G. Meyers, \emph{An $L^p$-estimate for the gradient of solutions of second order elliptic divergence equations}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (3) \textbf{17} (1963), no.~3, 189--206.
+
+\bibitem{NiuWangXuZhuge2026}
+W. Niu, Y. Wang, Y. Xu, and J. Zhuge, \emph{Quantitative estimates in quasiperiodic elliptic homogenization with arbitrary frequencies}, preprint, 2026, \href{https://arxiv.org/abs/2611.39294}{arXiv:2611.39294}.
+
+\bibitem{Shen2015}
+Z. Shen, \emph{Convergence rates and H\"older estimates in almost-periodic homogenization of elliptic systems}, Anal. PDE \textbf{8} (2015), no.~7, 1565--1601.
+
+\bibitem{ShenZhuge2018}
+Z. Shen and J. Zhuge, \emph{Approximate correctors and convergence rates in almost-periodic homogenization}, J. Math. Pures Appl. (9) \textbf{110} (2018), 187--238; theorem numbers as in \href{https://arxiv.org/abs/1603.03139}{arXiv:1603.03139v2}.
+
+\end{thebibliography}
+
+\end{document}
